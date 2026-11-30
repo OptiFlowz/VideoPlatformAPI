@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview a certificate PDF | OptiFlowz API</title>
+  <meta name="description" content="Renders a stored template with fixed sample data, without issuing a certificate.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/certificate-templates/preview-a-certificate-pdf/">
+  <meta property="og:title" content="Preview a certificate PDF | OptiFlowz API">
+  <meta property="og:description" content="Renders a stored template with fixed sample data, without issuing a certificate.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/certificate-templates/preview-a-certificate-pdf/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="certificate-templates" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/certificate-templates/">Certificate Templates</a></nav>
+<h1>Preview a certificate PDF</h1>
+<p class="page-intro">Renders a stored template with fixed sample data, without issuing a certificate.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/certificates/certificate-templates/:id/preview/pdf</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>certificates.moderate</code>.</p></section>
+    <section class="detail-block"><h2>Request body</h2><p>No body is used. Save edits with PATCH first; preview reads stored source, paper format and orientation. System and caller-owned private templates are allowed.</p></section>
+    <section class="detail-block"><h2>Limits</h2><p>10 previews/minute per user. One active PDF render per API process, shared with issued PDFs; no queue. 20-second deadline, 3 MiB generated document and 5 MiB PDF limit. Busy: 503 with Retry-After; timeout: 504; rate limit: 429. Invalid content or unavailable fonts return 422.</p></section>
+    <section class="detail-block"><h2>Placeholders</h2><p>Text placeholders: {{user.full_name}}, {{quiz.title}}, {{result.score_percentage}}, {{result.earned_points}}, {{result.max_points}}, {{certificate.number}}, {{certificate.issued_at}}. Only HTML text may contain these. {{certificate.qr_code_data_uri}} is allowed only as the entire img src; e.g. {{certificate.qr_code_data_uri.size_200.color_002244.dots_rounded}}. Invalid/duplicate QR styling or insufficient contrast returns 422. Unknown placeholders, expressions, attribute/CSS placeholders and triple braces are rejected.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>200 application/pdf, inline UUID-based filename, Cache-Control: no-store, X-Content-Type-Options: nosniff. One page; overflowing content is clipped. QR uses a preview verification URL rather than an issued record.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/certificate-templates/">All Certificate Templates endpoints</a>
+  </main>
+</body>
+</html>

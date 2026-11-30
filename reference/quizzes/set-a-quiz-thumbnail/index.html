@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set a quiz thumbnail | OptiFlowz API</title>
+  <meta name="description" content="Uploads or removes the quiz thumbnail.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quizzes/set-a-quiz-thumbnail/">
+  <meta property="og:title" content="Set a quiz thumbnail | OptiFlowz API">
+  <meta property="og:description" content="Uploads or removes the quiz thumbnail.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quizzes/set-a-quiz-thumbnail/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quizzes" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/quizzes/">Quizzes</a></nav>
+<h1>Set a quiz thumbnail</h1>
+<p class="page-intro">Uploads or removes the quiz thumbnail.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/quizzes/:quizId/thumbnail</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>quizzes.update_any</code> or <code>quizzes.update_own</code>. The own permission is scoped to the resource owner; any permits access across owners.</p></section>
+    <section class="detail-block"><h2>Upload</h2><p>multipart/form-data, one <code>file</code>: JPEG, PNG or WebP, at most 5 MiB. Let the client set the boundary. Server rotates and center-crops to 1280 × 1280 WebP. POST without a file removes the thumbnail. Works in every quiz status.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>Removal returns thumbnail_url: null. Replacements delete the old managed object after commit. Invalid/oversized files return 400; storage failures return 500. Cache-Control: private, no-store.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "quiz": {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "thumbnail_url": "https://cdn.example.com/quiz-thumbnails/22222222-2222-4222-8222-222222222222/image.webp"
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/quizzes/">All Quizzes endpoints</a>
+  </main>
+</body>
+</html>

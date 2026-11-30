@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update a question | OptiFlowz API</title>
+  <meta name="description" content="Edits question metadata, answers, type or category.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/questions/update-a-question/">
+  <meta property="og:title" content="Update a question | OptiFlowz API">
+  <meta property="og:description" content="Edits question metadata, answers, type or category.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/questions/update-a-question/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="questions" data-method="PATCH">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/questions/">Question Bank</a></nav>
+<h1>Update a question</h1>
+<p class="page-intro">Edits question metadata, answers, type or category.</p>
+<div class="signature"><span class="verb patch">PATCH</span><code class="path">/api/quizzes/questions/:questionId</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>questions.update_any</code> or <code>questions.update_own</code>. The own permission is scoped to the resource owner; any permits access across owners.</p></section>
+    <section class="detail-block"><h2>Request body</h2><pre>{
+  "content": "Updated prompt",
+  "category_id": null
+}</pre></section>
+    <section class="detail-block"><h2>Behavior</h2><p>Nonempty subset of POST fields. Omitted arrays are preserved; each supplied array replaces its entire collection. Keep stable option_no/item_no identifiers when reordering. Changing type clears old child collections. Clear explanation/category with null. To remove a referenced matching option, update matching_items in the same request. Required type (single_choice|multiple_choice|matching) and content string; trimmed empty content is allowed for drafts. max_points defaults to 1: >0, ≤99999999.99, at most two decimals. explanation defaults to null. Optional category_id UUID/null must belong to the question owner. Choice option_no/item_no identifiers are 1–32767, unique per array; positions are positive integers. Child arrays default to empty, is_correct defaults to false. Matching items must reference an existing matching option; several items may share an option.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "question": {
+    "type": "single_choice",
+    "content": "Updated prompt",
+    "max_points": 1,
+    "explanation": "Python is a programming language.",
+    "options": [
+      {
+        "option_no": 1,
+        "content": "Python",
+        "is_correct": true,
+        "position": 1
+      },
+      {
+        "option_no": 2,
+        "content": "CSS",
+        "is_correct": false,
+        "position": 2
+      }
+    ],
+    "id": "44444444-4444-4444-8444-444444444444",
+    "user_id": "11111111-1111-4111-8111-111111111111",
+    "category": null,
+    "matching_options": [],
+    "matching_items": [],
+    "created_at": "2026-10-30T10:00:00.000Z",
+    "updated_at": "2026-10-30T10:00:00.000Z"
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/questions/">All Question Bank endpoints</a>
+  </main>
+</body>
+</html>

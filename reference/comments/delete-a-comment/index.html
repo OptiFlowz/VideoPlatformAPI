@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete a comment | OptiFlowz API</title>
+  <meta name="description" content="Soft-deletes a comment. The owner can delete their comment, and users with comments.moderate can delete any comment.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/comments/delete-a-comment/">
+  <meta property="og:title" content="Delete a comment | OptiFlowz API">
+  <meta property="og:description" content="Soft-deletes a comment. The owner can delete their comment, and users with comments.moderate can delete any comment.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/comments/delete-a-comment/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="comments" data-method="DELETE">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/comments/">Comments</a></nav>
+<h1>Delete a comment</h1>
+<p class="page-intro">Soft-deletes a comment. The owner can delete their comment, and users with comments.moderate can delete any comment.</p>
+<div class="signature"><span class="verb delete">DELETE</span><code class="path">/api/comments/:id/delete</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. <code>comments.delete_own</code> for a resource you own, or <code>comments.moderate</code> for any resource.</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p><code>id</code> - comment ID.</p></section>
+    <section class="detail-block"><h2>Request body</h2><p>None.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{ "deleted": true }</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/comments/">All Comments endpoints</a>
+  </main>
+</body>
+</html>

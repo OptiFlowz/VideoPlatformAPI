@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backend Architecture | OptiFlowz API</title>
+  <meta name="description" content="How requests move through the Express application and where each backend responsibility lives.">
+  <link rel="canonical" href="https://api.optiflowz.com/docs/architecture/">
+  <meta property="og:title" content="Backend Architecture | OptiFlowz API">
+  <meta property="og:description" content="How requests move through the Express application and where each backend responsibility lives.">
+  <meta property="og:url" content="https://api.optiflowz.com/docs/architecture/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-guide="architecture">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a></nav>
+        <h1>Backend Architecture</h1>
+        <p class="intro">How requests move through the Express application and where each backend responsibility lives.</p>
+
+        <div class="doc-section">
+          <h2>Request lifecycle</h2>
+          <p>The API has a thin application bootstrap and a central route registry. Cross-cutting middleware runs before requests enter a domain module.</p>
+          <div class="flow-list">
+            <div class="flow-step"><span class="flow-number">1</span><div><h3>Application bootstrap</h3><p><code>src/server.js</code> loads the environment, creates the Express app, starts the HTTP server, and initializes database role logging.</p></div></div>
+            <div class="flow-step"><span class="flow-number">2</span><div><h3>Global middleware</h3><p><code>src/app.js</code> enables trusted proxy headers, CORS, conditional JSON parsing, and a dedicated raw-body parser for the Mux webhook.</p></div></div>
+            <div class="flow-step"><span class="flow-number">3</span><div><h3>Route registration</h3><p><code>src/routes/index.js</code> mounts every domain router below <code>/api</code> and exposes the root <code>/health</code> check.</p></div></div>
+            <div class="flow-step"><span class="flow-number">4</span><div><h3>Domain handling</h3><p>Route middleware applies authentication and permissions before controllers, handlers, and services validate input, enforce ownership, query PostgreSQL, or call external integrations.</p></div></div>
+            <div class="flow-step"><span class="flow-number">5</span><div><h3>Response and errors</h3><p>Handlers return JSON or binary output. Unmatched routes and unhandled errors fall through centralized 404 and 500 middleware.</p></div></div>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Module boundaries</h2>
+          <p>The backend is organized by domain, with shared infrastructure kept outside business modules.</p>
+          <div class="doc-grid">
+            <div class="doc-card"><h3>Domain modules</h3><p><code>auth</code>, <code>videos</code>, <code>playlists</code>, <code>people</code>, <code>comments</code>, <code>channels</code>, <code>quizzes-engine</code>, <code>collections</code>, <code>certificates</code>, <code>analytics</code>, <code>reports</code>, <code>users</code>, <code>roles</code>, <code>authorization</code>, <code>video-indexing</code>, <code>live-streams</code>, <code>posts</code>, <code>post-comments</code>, and <code>notes</code>.</p></div>
+            <div class="doc-card"><h3>Cross-cutting code</h3><p><code>config</code>, <code>database</code>, <code>middleware</code>, and <code>common</code> hold environment, DB pools, request processing, ownership checks, validation, logging, and response helpers.</p></div>
+            <div class="doc-card"><h3>Read/write separation</h3><p>Queries use explicit <code>readPool</code> and <code>writePool</code> connections. Production reads can be routed to a regional replica while writes remain on the leader.</p></div>
+            <div class="doc-card"><h3>Service integrations</h3><p>Mux handles video delivery, R2 stores uploaded images, n8n supports automation workflows, MaxMind resolves geography, and Puppeteer renders PDF reports; sandboxed Playwright Chromium renders certificate previews and issued PDFs.</p></div>
+          </div>
+          <div class="module-tree">src/
+├── app.js                 Express configuration
+├── server.js              Process bootstrap
+├── config/                Environment and CORS
+├── database/              PostgreSQL read/write pools
+├── middleware/            Auth, parsers, error handling
+├── common/                Validation, ownership, logging
+├── routes/index.js        Central route registry
+└── modules/
+    ├── auth/              Identity and profiles
+    ├── authorization/     Permission and ownership checks
+    ├── roles/ users/      Role and user management
+    ├── video-indexing/    Semantic search indexing
+    ├── live-streams/      Broadcasting, playback, recordings
+    ├── posts/ post-comments/  Community content
+    ├── notes/             Private video annotations
+    ├── videos/            Delivery and moderation
+    ├── playlists/         Browsing and collection moderation
+    ├── people/ comments/ channels/
+    ├── quizzes-engine/    Banks, quiz configuration, attempts and grading
+    ├── collections/       Ordered playlist collections
+    ├── certificates/      Templates, issuance and PDF verification
+    ├── analytics/         Video, channel, and platform metrics
+    ├── reports/           PDF analytics export
+    └── storage/           Cloudflare R2 client</div>
+        </div>
+
+        <div class="doc-callout">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-architecture"></use></svg>
+          <div><strong>Thin routes, focused handlers</strong><p>Most modular route files only compose middleware and controller functions. Database-heavy and integration-heavy behavior lives in handlers and services, keeping the public route map easy to scan.</p></div>
+        </div>
+  </main>
+</body>
+</html>

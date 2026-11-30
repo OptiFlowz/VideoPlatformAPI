@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixed Quiz Questions | OptiFlowz API</title>
+  <meta name="description" content="Link bank questions, set point weights, and reorder fixed quiz questions.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-questions/">
+  <meta property="og:title" content="Fixed Quiz Questions | OptiFlowz API">
+  <meta property="og:description" content="Link bank questions, set point weights, and reorder fixed quiz questions.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-questions/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-questions">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Fixed Quiz Questions</h1><p class="page-intro">Link bank questions, set point weights, and reorder fixed quiz questions.</p><div class="index-head"><h2>Endpoints <span>5</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/quiz-questions/add-a-fixed-question/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Add a fixed question</strong><code>/api/quizzes/:quizId/questions</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-questions/list-fixed-questions/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List fixed questions</strong><code>/api/quizzes/:quizId/questions</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-questions/get-a-fixed-question/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a fixed question</strong><code>/api/quizzes/:quizId/questions/:questionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-questions/update-a-fixed-question/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a fixed question</strong><code>/api/quizzes/:quizId/questions/:questionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-questions/remove-a-fixed-question/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Remove a fixed question</strong><code>/api/quizzes/:quizId/questions/:questionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>These resources link bank questions to a quiz. Quiz read permissions govern reads; quiz update permissions govern every mutation. Linked questions must belong to the quiz owner. Fixed questions and random sources share a zero-based layout.</p></section>
+  </main>
+</body>
+</html>

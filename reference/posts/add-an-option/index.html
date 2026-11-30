@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add an option | OptiFlowz API</title>
+  <meta name="description" content="Adds a poll/questioner option at position or appends when omitted.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/posts/add-an-option/">
+  <meta property="og:title" content="Add an option | OptiFlowz API">
+  <meta property="og:description" content="Adds a poll/questioner option at position or appends when omitted.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/posts/add-an-option/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="posts" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/posts/">Posts</a></nav>
+<h1>Add an option</h1>
+<p class="page-intro">Adds a poll/questioner option at position or appends when omitted.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/posts/:postId/blocks/:blockId/options</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. <code>posts.update_own</code> for a resource you own, or <code>posts.update_any</code> for any resource.</p></section>
+    <section class="detail-block"><h2>Request body</h2><pre>{
+  "text": "Basics",
+  "position": 0
+}</pre><p>Questioner options additionally accept is_correct; polls reject it.</p></section>
+    <section class="detail-block"><h2>Validation</h2><p>Poll/questioner options only. Options must belong to the specified block and post. Keep 2–20 options and at least one correct questioner option. Once a block has votes/answers, edits to its question or options return 409. IDs stay stable when reordering; reload details for shifted positions. Insertion accepts positions 0 through the current option count; moving accepts only existing indices.</p></section>
+    <section class="detail-block"><h2>Uploads</h2><p>Send JSON, or multipart/form-data with optional <code>data</code> containing JSON and one <code>file</code> (JPEG/PNG/WebP, up to 5 MiB). Omitted files preserve the current image; image-only PATCH may omit data. Upload limit errors return 413; other malformed input returns 400.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>HTTP 201.</p><pre>{
+  "success": true,
+  "option": {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "block_id": "33333333-3333-4333-8333-333333333333",
+    "text": "Basics",
+    "image_url": null,
+    "position": 0
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/posts/">All Posts endpoints</a>
+  </main>
+</body>
+</html>

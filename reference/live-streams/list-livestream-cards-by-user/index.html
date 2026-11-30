@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List livestream cards by user | OptiFlowz API</title>
+  <meta name="description" content="Lists a user’s public livestream and recording cards in one paginated feed.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/live-streams/list-livestream-cards-by-user/">
+  <meta property="og:title" content="List livestream cards by user | OptiFlowz API">
+  <meta property="og:description" content="Lists a user’s public livestream and recording cards in one paginated feed.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/live-streams/list-livestream-cards-by-user/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="live-streams" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/live-streams/">Live Streams</a></nav>
+<h1>List livestream cards by user</h1>
+<p class="page-intro">Lists a user’s public livestream and recording cards in one paginated feed.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/live-streams/users/:userId/cards</code><span class="access-label">Optional</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>You can omit the Authorization header. If supplied, the Bearer access JWT must be valid.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>page</code> (default 1), <code>limit</code> (1–100, default 20), <code>sort_by=streamed_at|views|view_count</code> (default streamed_at), <code>sort_dir=asc|desc</code> (default desc). views and view_count are aliases.</p></section>
+    <section class="detail-block"><h2>Cards</h2><p>card_type is recording, scheduled, or live. Only public parent streams qualify. Recordings must be public, ready, and published. Scheduled cards have no recording rows; live cards can coexist with eligible recordings. Use card_type, not video_id, to choose the UI. Unknown users return an empty list.</p></section>
+    <section class="detail-block"><h2>Media</h2><p>Recording IDs are video UUIDs; live/scheduled IDs are livestream UUIDs. A live video_id may identify the active unfinished recording; scheduled video_id is null. Live/scheduled cards have no Mux images, duration, or views. Authenticated cards additionally include progress_seconds and percentage_watched for recordings.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "cards": [],
+  "page": 1,
+  "limit": 20,
+  "total": 0,
+  "total_pages": 0,
+  "sort_by": "streamed_at",
+  "sort_dir": "desc"
+}</pre><p>Cards include id, video_id, livestream_id, card_type, title, description, thumbnail_url, uploader_id, uploader_name, people, duration_seconds, view_count, created_at, streamed_at, livestream_status, scheduled_at, started_at, ended_at, dvr_enabled, recording_started_at, recording_completed_at, mux_thumbnail_url, preview_url, media_expires_at.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/live-streams/">All Live Streams endpoints</a>
+  </main>
+</body>
+</html>

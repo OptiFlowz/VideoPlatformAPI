@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificate Templates | OptiFlowz API</title>
+  <meta name="description" content="Private and system template discovery, HTML/CSS editing, and PDF previews.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/certificate-templates/">
+  <meta property="og:title" content="Certificate Templates | OptiFlowz API">
+  <meta property="og:description" content="Private and system template discovery, HTML/CSS editing, and PDF previews.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/certificate-templates/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="certificate-templates">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Certificate Templates</h1><p class="page-intro">Private and system template discovery, HTML/CSS editing, and PDF previews.</p><div class="index-head"><h2>Endpoints <span>6</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/certificate-templates/create-a-certificate-template/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Create a certificate template</strong><code>/api/certificates/certificate-templates</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/certificate-templates/list-certificate-templates/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List certificate templates</strong><code>/api/certificates/certificate-templates</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/certificate-templates/get-a-certificate-template/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a certificate template</strong><code>/api/certificates/certificate-templates/:id</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/certificate-templates/update-a-certificate-template/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a certificate template</strong><code>/api/certificates/certificate-templates/:id</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/certificate-templates/delete-a-certificate-template/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a certificate template</strong><code>/api/certificates/certificate-templates/:id</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/certificate-templates/preview-a-certificate-pdf/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Preview a certificate PDF</strong><code>/api/certificates/certificate-templates/:id/preview/pdf</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>All routes require a Bearer token and certificates.moderate. Reads/preview include system templates and the caller’s private templates. Only the caller’s private templates can be edited/deleted; Owner does not bypass this ownership restriction. IDs are UUIDs. Successful JSON responses include success: true.</p></section>
+  </main>
+</body>
+</html>

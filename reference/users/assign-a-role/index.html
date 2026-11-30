@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assign a role | OptiFlowz API</title>
+  <meta name="description" content="Assigns a role to a user. Reassigning it refreshes the assignment and clears its expiry.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/users/assign-a-role/">
+  <meta property="og:title" content="Assign a role | OptiFlowz API">
+  <meta property="og:description" content="Assigns a role to a user. Reassigning it refreshes the assignment and clears its expiry.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/users/assign-a-role/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="users" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/users/">Users</a></nav>
+<h1>Assign a role</h1>
+<p class="page-intro">Assigns a role to a user. Reassigning it refreshes the assignment and clears its expiry.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/users/assign-role</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>users.assign_roles</code>.</p></section>
+    <section class="detail-block"><h2>Request body</h2><pre>{
+  "user_id": "11111111-1111-4111-8111-111111111111",
+  "role_id": "4"
+}</pre></section>
+    <section class="detail-block"><h2>Validation</h2><p>User ID must be a UUID; role ID must be a positive 64-bit integer string or safe integer. Unknown body fields are rejected. The Owner’s assignments are protected. Non-owners cannot change peers or higher-ranked users, or assign/remove roles at or above their own rank. Changes invalidate the target user’s authorization version.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "assignment": {
+    "user_id": "11111111-1111-4111-8111-111111111111",
+    "role_id": "4",
+    "assigned_by": "22222222-2222-4222-8222-222222222222",
+    "assigned_at": "2026-09-13T10:00:00.000Z",
+    "expires_at": null
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/users/">All Users endpoints</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export questions | OptiFlowz API</title>
+  <meta name="description" content="Exports the caller’s own bank as Moodle XML, including for Owner/read_any callers.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/questions/export-questions/">
+  <meta property="og:title" content="Export questions | OptiFlowz API">
+  <meta property="og:description" content="Exports the caller’s own bank as Moodle XML, including for Owner/read_any callers.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/questions/export-questions/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="questions" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/questions/">Question Bank</a></nav>
+<h1>Export questions</h1>
+<p class="page-intro">Exports the caller’s own bank as Moodle XML, including for Owner/read_any callers.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/quizzes/questions/export</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>questions.read_any</code> or <code>questions.read_own</code>. Export always uses the authenticated user’s bank.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p>Optional question_ids: comma-separated UUIDs, at most 1000; category_id UUID; type: single_choice|multiple_choice|matching. Filters intersect. No pagination; narrow the filters if the result exceeds 1000 questions or 5 MiB.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>200 application/xml; charset=utf-8. Attachment filename: questions-moodle.xml. Cache-Control: no-store.</p></section>
+    <section class="detail-block"><h2>Errors</h2><p>404 for empty results or explicitly requested unavailable/nonmatching IDs. 422 for incomplete draft questions, incompatible matching options or unsupported export structure; 413 for oversized output. No quiz links, attempts or quiz scoring settings are exported.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/questions/">All Question Bank endpoints</a>
+  </main>
+</body>
+</html>

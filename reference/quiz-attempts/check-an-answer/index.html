@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check an answer | OptiFlowz API</title>
+  <meta name="description" content="Grades the most recently saved complete answer using the attempt snapshots.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-attempts/check-an-answer/">
+  <meta property="og:title" content="Check an answer | OptiFlowz API">
+  <meta property="og:description" content="Grades the most recently saved complete answer using the attempt snapshots.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-attempts/check-an-answer/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-attempts" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/quiz-attempts/">Quiz Attempts</a></nav>
+<h1>Check an answer</h1>
+<p class="page-intro">Grades the most recently saved complete answer using the attempt snapshots.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/quiz-attempts/:attemptId/answers/:questionNo/check</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>quizzes.participate</code>.</p></section>
+    <section class="detail-block"><h2>Request body</h2><p>None; wait for the save request to finish before checking. An existing checked answer returns its saved grade without regrading.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>Does not update the final attempt score. exact_match awards all or zero; partial_credit subtracts wrong-choice share from correct-choice share (floor 0), or awards the fraction of correct matching items. Points round to two decimals. is_correct still means fully correct.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "attempt_id": "44444444-4444-4444-8444-444444444444",
+  "question_no": 1,
+  "answer": {
+    "option_no": 1
+  },
+  "checked_at": "2026-10-30T10:00:00.000Z",
+  "updated_at": "2026-10-30T10:00:00.000Z",
+  "feedback": {},
+  "can_edit": false
+}</pre><p>With default after_finish visibility, feedback remains empty even after checking. after_check settings may expose is_correct/awarded_points, correct_answers.options or matching_items, and explanation independently.</p></section>
+    <section class="detail-block"><h2>Errors</h2><p>404 ANSWER_NOT_FOUND if no saved answer; 400 INCOMPLETE_ANSWER for an empty choice/selection or missing matching pairs. Same active-attempt, expiry and ownership errors as save.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/quiz-attempts/">All Quiz Attempts endpoints</a>
+  </main>
+</body>
+</html>

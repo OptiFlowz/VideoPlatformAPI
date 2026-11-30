@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a speaker | OptiFlowz API</title>
+  <meta name="description" content="Fetch a speaker profile.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/ai/get-a-speaker/">
+  <meta property="og:title" content="Get a speaker | OptiFlowz API">
+  <meta property="og:description" content="Fetch a speaker profile.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/ai/get-a-speaker/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="ai" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/ai/">AI Tools</a></nav>
+<h1>Get a speaker</h1>
+<p class="page-intro">Fetch a speaker profile.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/ai/people/:personId</code><span class="access-label">Service token</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Send <code>Authorization: Bearer &lt;AI_TOOLS_BEARER_TOKEN&gt;</code> from your service on every request. This credential grants access to the tools with guest content visibility. A missing or incorrect token returns 401. If the backend has no token configured, it returns 503.</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p>Speaker UUID. Returns 400 for an invalid UUID or 404 for an unknown speaker.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p><code>success</code> and <code>person</code> with <code>id</code>, <code>name</code>, <code>description</code>, and <code>image_url</code>.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/ai/">All AI Tools endpoints</a>
+  </main>
+</body>
+</html>

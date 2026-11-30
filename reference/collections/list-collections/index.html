@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List collections | OptiFlowz API</title>
+  <meta name="description" content="Lists visible collections with optional filters.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/collections/list-collections/">
+  <meta property="og:title" content="List collections | OptiFlowz API">
+  <meta property="og:description" content="Lists visible collections with optional filters.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/collections/list-collections/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="collections" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/collections/">Collections</a></nav>
+<h1>List collections</h1>
+<p class="page-intro">Lists visible collections with optional filters.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/collections</code><span class="access-label">Optional</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Optional Bearer JWT. Missing token is anonymous; invalid supplied tokens return 401.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>page</code>: positive integer, default 1; <code>limit</code>: 1–100, default 20. <code>sortOrder</code>: asc (default) or desc. Unknown query fields are rejected. userId: author UUID (camelCase); title: substring, max 255; visibility: private|public; is_featured: true|false. sortBy: created_at (default)|updated_at|title. Filters intersect visibility, so asking for another user’s private collections returns an empty list.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "collections": [
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "title": "Featured learning",
+      "subheading": null,
+      "description": null,
+      "visibility": "public",
+      "is_featured": false,
+      "thumbnail_url": null,
+      "created_by": "11111111-1111-4111-8111-111111111111",
+      "created_at": "2026-10-30T10:00:00.000Z",
+      "updated_at": "2026-10-30T10:00:00.000Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 1,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  },
+  "sorting": {
+    "sortBy": "created_at",
+    "sortOrder": "asc"
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/collections/">All Collections endpoints</a>
+  </main>
+</body>
+</html>

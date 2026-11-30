@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERD Diagram | OptiFlowz API</title>
+  <meta name="description" content="Database entity relationship diagram for the OptiFlowz Video Platform backend.">
+  <link rel="canonical" href="https://api.optiflowz.com/docs/erd-diagram/">
+  <meta property="og:title" content="ERD Diagram | OptiFlowz API">
+  <meta property="og:description" content="Database entity relationship diagram for the OptiFlowz Video Platform backend.">
+  <meta property="og:url" content="https://api.optiflowz.com/docs/erd-diagram/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/erd.css">
+  <script src="/assets/erd.js" defer></script>
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-guide="erd-diagram">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a></nav>
+    <h1>ERD Diagram</h1>
+    <p class="page-intro">Select a table or column to trace its relationships.</p>
+    <section class="schema-browser" aria-label="Database diagram">
+      <div class="diagram-bar">
+        <details id="table-picker">
+          <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-search"></use></svg>Find table or column</summary>
+          <div class="picker-panel">
+            <input id="table-filter" type="search" placeholder="Table or column name…" aria-label="Filter tables and columns">
+            <nav id="table-results" aria-label="Matching tables and columns"></nav>
+          </div>
+        </details>
+        <div class="map-tools" aria-label="Diagram zoom">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-reset" aria-label="Reset zoom to 100%">100%</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-fit">Fit</button>
+        </div>
+      </div>
+      <div class="map-viewport" tabindex="0" role="region" aria-label="Scrollable table diagram"></div>
+      <section id="inspection" aria-label="Selection details" hidden></section>
+      <p id="schema-count" role="status">Loading schema…</p>
+      <noscript>Enable JavaScript to explore the tables and relationships.</noscript>
+    </section>
+  </main>
+</body>
+</html>

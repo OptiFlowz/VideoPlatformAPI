@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List your posts | OptiFlowz API</title>
+  <meta name="description" content="Lists only the caller’s public and private post summary cards.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/posts/list-your-posts/">
+  <meta property="og:title" content="List your posts | OptiFlowz API">
+  <meta property="og:description" content="Lists only the caller’s public and private post summary cards.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/posts/list-your-posts/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="posts" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/posts/">Posts</a></nav>
+<h1>List your posts</h1>
+<p class="page-intro">Lists only the caller’s public and private post summary cards.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/posts/my</code><span class="access-label">Auth</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Send a valid Bearer access JWT.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>page</code> (positive integer, default 1), <code>limit</code> (1–100, default 20), <code>sortBy=title|status|created_at|content</code>, <code>sortOrder=asc|desc</code> (default desc). Unknown or invalid query parameters return 400. Also accepts <code>q</code> (trimmed, up to 255 characters) to search titles and block text. content sorts by the sorted set of block types, not by text.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "posts": [],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 0,
+    "totalPages": 0,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  },
+  "sorting": {
+    "sortBy": "created_at",
+    "sortOrder": "desc"
+  }
+}</pre><p>Each card includes id, title, text (joined captions/prompts), status, created_at, block_types, video_blocks, author_full_name, author_image_url, like_count, dislike_count, and user_reaction.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/posts/">All Posts endpoints</a>
+  </main>
+</body>
+</html>

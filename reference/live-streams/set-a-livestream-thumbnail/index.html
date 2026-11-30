@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set a livestream thumbnail | OptiFlowz API</title>
+  <meta name="description" content="Uploads or clears the custom livestream thumbnail.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/live-streams/set-a-livestream-thumbnail/">
+  <meta property="og:title" content="Set a livestream thumbnail | OptiFlowz API">
+  <meta property="og:description" content="Uploads or clears the custom livestream thumbnail.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/live-streams/set-a-livestream-thumbnail/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="live-streams" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/live-streams/">Live Streams</a></nav>
+<h1>Set a livestream thumbnail</h1>
+<p class="page-intro">Uploads or clears the custom livestream thumbnail.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/live-streams/:liveStreamId/thumbnail</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. <code>live_streams.update_own</code> for a resource you own, or <code>live_streams.update_any</code> for any resource.</p></section>
+    <section class="detail-block"><h2>Request body</h2><p>multipart/form-data with one file: JPEG/PNG/WebP, maximum 5 MiB. Calling without a file clears the thumbnail.</p></section>
+    <section class="detail-block"><h2>Effect</h2><p>Creates a 1280×720 WebP on R2. Preparing recordings receive separate copies of the image, or have their thumbnail cleared. Other recordings keep their image. Invalid/oversized uploads return 400.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "live_stream": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "thumbnail_url": "https://example.com/live-stream-thumbnails/image.webp"
+  }
+}</pre><p>Removal returns thumbnail_url: null.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/live-streams/">All Live Streams endpoints</a>
+  </main>
+</body>
+</html>

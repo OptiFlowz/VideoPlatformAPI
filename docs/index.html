@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OptiFlowz Backend Overview | OptiFlowz API</title>
+  <meta name="description" content="High-level map of the Express backend that powers the OptiFlowz video platform.">
+  <link rel="canonical" href="https://api.optiflowz.com/docs/">
+  <meta property="og:title" content="OptiFlowz Backend Overview | OptiFlowz API">
+  <meta property="og:description" content="High-level map of the Express backend that powers the OptiFlowz video platform.">
+  <meta property="og:url" content="https://api.optiflowz.com/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-guide="documentation-overview">
+  <main id="main-content" class="content" tabindex="-1">
+<h1>OptiFlowz Backend Overview</h1>
+        <p class="intro">High-level map of the Express backend that powers the OptiFlowz video platform.</p>
+
+        <div class="overview-copy">
+          <p>The backend is organized as a modular Express API. The application configures CORS, request parsing, Mux webhook parsing, route registration, not-found handling, and centralized error handling before exposing the platform under <code>/api</code>.</p>
+          <p>Core modules cover authentication, video discovery and playback, video and playlist moderation, people profiles, comments, channels, quizzes, certificates, video and channel analytics, and PDF reports. Most public browsing endpoints accept optional authentication, while user actions, analytics, and moderation workflows rely on JWT authentication and role checks.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="doc-overview-grid">
+          <a class="doc-overview-item" href="/docs/architecture/" data-doc-target="architecture">
+            <span class="doc-overview-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-architecture"></use></svg></span>
+            <h2>Architecture</h2>
+            <p>Express lifecycle, module boundaries, route registration, database pools, and shared infrastructure.</p>
+          </a>
+          <a class="doc-overview-item" href="/docs/authentication-roles/" data-doc-target="authentication-roles">
+            <span class="doc-overview-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-security"></use></svg></span>
+            <h2>Authentication &amp; Roles</h2>
+            <p>Bearer JWT handling, public and optional access, protected routes, and permission grants and resource ownership.</p>
+          </a>
+          <a class="doc-overview-item" href="/docs/media-pipeline/" data-doc-target="media-pipeline">
+            <span class="doc-overview-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-media"></use></svg></span>
+            <h2>Media Pipeline</h2>
+            <p>Direct upload, Mux processing, signed webhooks, playback, thumbnails, subtitles, chapters, and deletion.</p>
+          </a>
+          <a class="doc-overview-item" href="/docs/analytics-tracking/" data-doc-target="analytics-tracking">
+            <span class="doc-overview-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-analytics"></use></svg></span>
+            <h2>Analytics &amp; Tracking</h2>
+            <p>View sessions, playback heartbeats, audience dimensions, aggregations, date filters, and reports.</p>
+          </a>
+          <a class="doc-overview-item" href="/docs/erd-diagram/" data-doc-target="erd-diagram">
+            <span class="doc-overview-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-database"></use></svg></span>
+            <h2>Database Model</h2>
+            <p>Explore the ERD for users, videos, playlists, comments, reactions, quizzes, certificates, and analytics.</p>
+          </a>
+          <a class="doc-overview-item" href="/" data-target="overview">
+            <span class="doc-overview-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-api"></use></svg></span>
+            <h2>API Reference</h2>
+            <p>Browse all route groups, request shapes, query parameters, authorization requirements, and responses.</p>
+          </a>
+        </div>
+  </main>
+</body>
+</html>

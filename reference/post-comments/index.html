@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Comments | OptiFlowz API</title>
+  <meta name="description" content="Post discussions, replies, editing, moderation, and reactions.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/post-comments/">
+  <meta property="og:title" content="Post Comments | OptiFlowz API">
+  <meta property="og:description" content="Post discussions, replies, editing, moderation, and reactions.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/post-comments/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="post-comments">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Post Comments</h1><p class="page-intro">Post discussions, replies, editing, moderation, and reactions.</p><div class="index-head"><h2>Endpoints <span>6</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/post-comments/post-a-comment/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Post a comment</strong><code>/api/post-comments/post</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/post-comments/list-replies/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List replies</strong><code>/api/post-comments/:id/replies</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/post-comments/edit-a-comment/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Edit a comment</strong><code>/api/post-comments/:id/edit</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/post-comments/delete-a-comment/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a comment</strong><code>/api/post-comments/:id/delete</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/post-comments/like-a-comment/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Like a comment</strong><code>/api/post-comments/:id/like</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/post-comments/dislike-a-comment/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Dislike a comment</strong><code>/api/post-comments/:id/dislike</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Every operation checks post visibility: public posts, the author’s private posts, or posts readable with posts.update_any. Comment permissions do not grant access to private posts. Missing/inaccessible posts and missing/deleted comments return 404. Video comments remain under /api/comments; list post comments through GET /api/posts/:postId/comments.</p></section>
+  </main>
+</body>
+</html>

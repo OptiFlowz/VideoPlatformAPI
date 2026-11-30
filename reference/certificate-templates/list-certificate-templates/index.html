@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List certificate templates | OptiFlowz API</title>
+  <meta name="description" content="Lists accessible private templates and all system templates.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/certificate-templates/list-certificate-templates/">
+  <meta property="og:title" content="List certificate templates | OptiFlowz API">
+  <meta property="og:description" content="Lists accessible private templates and all system templates.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/certificate-templates/list-certificate-templates/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="certificate-templates" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/certificate-templates/">Certificate Templates</a></nav>
+<h1>List certificate templates</h1>
+<p class="page-intro">Lists accessible private templates and all system templates.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/certificates/certificate-templates</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>certificates.moderate</code>.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>page</code>: positive integer, default 1; <code>limit</code>: 1–100, default 20. <code>sortOrder</code>: asc (default) or desc. Unknown query fields are rejected. Optional name substring (≤255), page_format: A4|Letter, orientation: portrait|landscape. sortBy: created_at (default)|updated_at|name|page_format|orientation.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "templates": [
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "name": "Course completion",
+      "description": null,
+      "html_template": "&lt;section&gt;&lt;h1&gt;{{user.full_name}}&lt;/h1&gt;&lt;p&gt;{{quiz.title}}&lt;/p&gt;&lt;/section&gt;",
+      "css_template": "section { text-align: center; }",
+      "page_format": "A4",
+      "orientation": "landscape",
+      "is_system": false,
+      "is_default": false,
+      "created_at": "2026-10-30T10:00:00.000Z",
+      "updated_at": "2026-10-30T10:00:00.000Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 1,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  },
+  "sorting": {
+    "sortBy": "created_at",
+    "sortOrder": "asc"
+  }
+}</pre><p>is_system and is_default identify built-in templates; these flags cannot be changed through CRUD.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/certificate-templates/">All Certificate Templates endpoints</a>
+  </main>
+</body>
+</html>

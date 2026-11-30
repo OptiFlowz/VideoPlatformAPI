@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save an answer | OptiFlowz API</title>
+  <meta name="description" content="Saves or replaces one answer without grading it.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-attempts/save-an-answer/">
+  <meta property="og:title" content="Save an answer | OptiFlowz API">
+  <meta property="og:description" content="Saves or replaces one answer without grading it.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-attempts/save-an-answer/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-attempts" data-method="PUT">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/quiz-attempts/">Quiz Attempts</a></nav>
+<h1>Save an answer</h1>
+<p class="page-intro">Saves or replaces one answer without grading it.</p>
+<div class="signature"><span class="verb put">PUT</span><code class="path">/api/quiz-attempts/:attemptId/answers/:questionNo</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>quizzes.participate</code>.</p></section>
+    <section class="detail-block"><h2>Request body</h2><pre>{
+  "answer": {
+    "option_no": 1
+  }
+}</pre><pre>{
+  "answer": {
+    "option_nos": [
+      1,
+      3
+    ]
+  }
+}</pre><pre>{
+  "answer": {
+    "pairs": [
+      {
+        "item_no": 1,
+        "option_no": 2
+      }
+    ]
+  }
+}</pre></section>
+    <section class="detail-block"><h2>Validation</h2><p>Use the matching structure for single_choice, multiple_choice or matching. Stable option/item numbers must exist in the attempt snapshot. Clear with option_no: null, option_nos: [], or pairs: []; partial matching is allowed on save. No duplicate selections/items or extra fields. JSON numbers, not strings.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>Active, unexpired attempt only. Changed answers clear prior grading and feedback. After checking, edits require allow_answer_changes_after_check=true or return 409 ANSWER_LOCKED. An identical retry preserves timestamps and grading, regardless of array order.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "attempt_id": "44444444-4444-4444-8444-444444444444",
+  "question_no": 1,
+  "answer": {
+    "option_no": 1
+  },
+  "checked_at": null,
+  "updated_at": "2026-10-30T10:00:00.000Z",
+  "feedback": {},
+  "can_edit": true
+}</pre></section>
+    <section class="detail-block"><h2>Errors</h2><p>404 ATTEMPT_NOT_FOUND or ATTEMPT_QUESTION_NOT_FOUND; 409 ATTEMPT_NOT_IN_PROGRESS, ATTEMPT_EXPIRED, ANSWER_LOCKED or retryable ATTEMPT_CONFLICT; 400 INVALID_ANSWER.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/quiz-attempts/">All Quiz Attempts endpoints</a>
+  </main>
+</body>
+</html>

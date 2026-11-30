@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Pipeline | OptiFlowz API</title>
+  <meta name="description" content="The complete path from an authorized user initiating a video upload to ready playback and later moderation.">
+  <link rel="canonical" href="https://api.optiflowz.com/docs/media-pipeline/">
+  <meta property="og:title" content="Media Pipeline | OptiFlowz API">
+  <meta property="og:description" content="The complete path from an authorized user initiating a video upload to ready playback and later moderation.">
+  <meta property="og:url" content="https://api.optiflowz.com/docs/media-pipeline/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-guide="media-pipeline">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a></nav>
+        <h1>Media Pipeline</h1>
+        <p class="intro">The complete path from an authorized user initiating a video upload to ready playback and later moderation.</p>
+
+        <div class="doc-section">
+          <h2>Upload to playback</h2>
+          <p>Large media files travel directly from the client to Mux; the API coordinates metadata and lifecycle state.</p>
+          <div class="flow-list">
+            <div class="flow-step"><span class="flow-number">1</span><div><h3>Initiate upload</h3><p><code>POST /api/videos/upload/initiate</code> creates the video record and asks Mux for a direct upload URL. The request requires videos.create. playback_policy defaults to signed.</p></div></div>
+            <div class="flow-step"><span class="flow-number">2</span><div><h3>Direct client transfer</h3><p>The browser uploads the media to the returned Mux URL. Mux receives the database video ID through passthrough metadata and can generate the requested subtitle track.</p></div></div>
+            <div class="flow-step"><span class="flow-number">3</span><div><h3>Signed webhook</h3><p>Mux posts asset events to <code>/api/videos/webhook/mux</code>. The backend keeps the body raw until its HMAC signature is verified.</p></div></div>
+            <div class="flow-step"><span class="flow-number">4</span><div><h3>Asset synchronization</h3><p>A ready event stores duration, asset ID, playback ID, status, and a default thumbnail URL. Error and deletion events update or remove the matching record.</p></div></div>
+            <div class="flow-step"><span class="flow-number">5</span><div><h3>Playback delivery</h3><p>Discovery and detail responses include generated thumbnail and preview URLs. Call POST /api/videos/:id/playback for stream credentials. Video details and playback require a Bearer access JWT. For role-restricted videos, the caller must be the uploader or hold a currently assigned allowed role. Public videos must be ready and published; uploaders can preview their own ready drafts and scheduled videos. Signed playback policy is independent of visibility.</p></div></div>
+            <div class="flow-step"><span class="flow-number">6</span><div><h3>Post-upload moderation</h3><p>Users with the corresponding update/delete permissions can edit metadata, change playback policy, upload thumbnails, manage subtitles, generate chapters, and delete videos.</p></div></div>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Supporting services</h2>
+          <div class="doc-grid">
+            <div class="doc-card"><h3>Mux Video</h3><p>Direct uploads, adaptive playback, asset state, generated subtitles, text tracks, and default video thumbnails.</p></div>
+            <div class="doc-card"><h3>Mux AI</h3><p><code>@mux/ai</code> generates chapters from an existing Mux asset and a requested language, using the configured OpenAI provider.</p></div>
+            <div class="doc-card"><h3>Cloudflare R2</h3><p>An S3-compatible client stores uploaded profile, person, video, and playlist imagery outside PostgreSQL.</p></div>
+            <div class="doc-card"><h3>n8n workflows</h3><p>Automation webhooks support password-reset delivery and AI-assisted subtitle or metadata generation workflows.</p></div>
+          </div>
+        </div>
+
+        <div class="doc-callout">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-security"></use></svg>
+          <div><strong>Webhook parsing is intentionally different</strong><p>The Mux endpoint receives <code>application/json</code> as raw bytes, while regular JSON routes use the normal Express JSON parser. This preserves the exact payload needed for signature verification.</p></div>
+        </div>
+        <div class="doc-section">
+          <h2>Publishing and livestreams</h2>
+          <div class="doc-grid">
+            <div class="doc-card"><h3>Scheduled publishing</h3><p>PATCH video-details with an explicit published_at instant. Public ready videos appear when that time is reached; null means unpublished. Uploaders can preview their own ready drafts and scheduled videos. Rescheduling does not revoke already-issued signed URLs.</p></div>
+            <div class="doc-card"><h3>Live and DVR playback</h3><p>Create a livestream, fetch streaming-details for the encoder, and request viewer playback separately. Non-DVR uses the live playback ID; DVR uses the current unfinished recording. Viewer details and playback require a Bearer token, even for public and unlisted streams. Private streams require their owner.</p></div>
+            <div class="doc-card"><h3>Recordings</h3><p>The existing Mux webhook creates one video per live asset. Completed recordings are published once ready unless a publication date already exists. Future dates are preserved. Finished recordings use the video playback endpoint with a Bearer access JWT.</p></div>
+            <div class="doc-card"><h3>Personal notes</h3><p>Notes belong only to their author, with up to 100 notes per video. Each stores a title, text, timestamp, and optional color. Their author may edit or delete them after the video becomes inaccessible.</p></div>
+          </div>
+        </div>
+  </main>
+</body>
+</html>

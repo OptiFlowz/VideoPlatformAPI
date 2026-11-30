@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete a role | OptiFlowz API</title>
+  <meta name="description" content="Deletes an unassigned role that the caller can manage.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/roles/delete-a-role/">
+  <meta property="og:title" content="Delete a role | OptiFlowz API">
+  <meta property="og:description" content="Deletes an unassigned role that the caller can manage.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/roles/delete-a-role/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="roles" data-method="DELETE">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/roles/">Roles</a></nav>
+<h1>Delete a role</h1>
+<p class="page-intro">Deletes an unassigned role that the caller can manage.</p>
+<div class="signature"><span class="verb delete">DELETE</span><code class="path">/api/roles/:roleId</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>roles.manage</code>.</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p><code>roleId</code>: positive integer ID. No body.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Errors</h2><p>403 for protected Owner, system, or default roles, or a hierarchy violation. 404 if the role is missing. 409 <code>ROLE_HAS_MEMBERS</code> until all assignments are removed.</p></section>
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "deleted": true,
+  "roleId": "4"
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/roles/">All Roles endpoints</a>
+  </main>
+</body>
+</html>

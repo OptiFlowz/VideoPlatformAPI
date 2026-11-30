@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receive a Mux webhook | OptiFlowz API</title>
+  <meta name="description" content="Receives signed Mux video, text-track, livestream lifecycle, and recording events.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/videos/receive-a-mux-webhook/">
+  <meta property="og:title" content="Receive a Mux webhook | OptiFlowz API">
+  <meta property="og:description" content="Receives signed Mux video, text-track, livestream lifecycle, and recording events.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/videos/receive-a-mux-webhook/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="videos" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/videos/">Videos</a></nav>
+<h1>Receive a Mux webhook</h1>
+<p class="page-intro">Receives signed Mux video, text-track, livestream lifecycle, and recording events.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/videos/webhook/mux</code><span class="access-label">Webhook</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Behavior</h2><p>Validates Mux-Signature before parsing JSON. Invalid signatures return 401; invalid JSON/envelopes return 400. Livestream asset webhooks create one recording per Mux asset, update lifecycle state, reconcile indexing, and publish completed ready recordings unless a publication date is already set. Future publication dates are preserved.</p></section>
+    <section class="detail-block"><h2>Headers</h2><p><code>Mux-Signature</code> is required.</p></section>
+    <section class="detail-block"><h2>Request body</h2><p>Raw JSON payload from Mux.</p></section>
+    <section class="detail-block"><h2>Security</h2><p>The signature is verified with <code>MUX_WEBHOOK_SECRET</code>.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "received": true
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/videos/">All Videos endpoints</a>
+  </main>
+</body>
+</html>

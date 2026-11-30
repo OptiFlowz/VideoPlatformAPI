@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search users | OptiFlowz API</title>
+  <meta name="description" content="Searches users by name, email, or description, with an optional active-role filter.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/users/search-users/">
+  <meta property="og:title" content="Search users | OptiFlowz API">
+  <meta property="og:description" content="Searches users by name, email, or description, with an optional active-role filter.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/users/search-users/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="users" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/users/">Users</a></nav>
+<h1>Search users</h1>
+<p class="page-intro">Searches users by name, email, or description, with an optional active-role filter.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/users/search</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>users.search</code>.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>q</code> (default empty), <code>role</code> (positive role ID), <code>sortBy=id|full_name|email|created_at|updated_at</code> (default full_name), <code>sortOrder=asc|desc</code> (default asc), <code>page</code> (default 1), <code>limit</code> (1–100, default 20).</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "email": "user@example.com",
+      "full_name": "Example User",
+      "created_at": "2026-09-13T10:00:00.000Z",
+      "image_url": null,
+      "roles": [
+        {
+          "id": 4,
+          "name": "Editor"
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 1,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  },
+  "sorting": {
+    "sortBy": "full_name",
+    "sortOrder": "asc"
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/users/">All Users endpoints</a>
+  </main>
+</body>
+</html>

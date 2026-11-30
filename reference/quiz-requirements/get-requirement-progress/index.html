@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get requirement progress | OptiFlowz API</title>
+  <meta name="description" content="Returns the participant’s progress on every active video requirement.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-requirements/get-requirement-progress/">
+  <meta property="og:title" content="Get requirement progress | OptiFlowz API">
+  <meta property="og:description" content="Returns the participant’s progress on every active video requirement.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-requirements/get-requirement-progress/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-requirements" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/quiz-requirements/">Quiz Video Requirements</a></nav>
+<h1>Get requirement progress</h1>
+<p class="page-intro">Returns the participant’s progress on every active video requirement.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/quizzes/quiz-requirements/:quizId/progress</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>quizzes.participate</code>.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>Published quiz only. No pagination; ordered by position then video_id. Display percentages are truncated to two decimals and capped at 100; use server is_met/requirements_met rather than recalculating. Unknown duration can make required_watch_seconds/watched_percentage/completion_percentage null. Cache-Control: private, no-store.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "quiz_id": "22222222-2222-4222-8222-222222222222",
+  "requirements_met": false,
+  "requirements": [
+    {
+      "quiz_id": "22222222-2222-4222-8222-222222222222",
+      "video_id": "44444444-4444-4444-8444-444444444444",
+      "min_watch_percentage": 75,
+      "min_watch_seconds": null,
+      "position": 0,
+      "is_active": true,
+      "total_watch_seconds": 120,
+      "required_watch_seconds": 150,
+      "watched_percentage": 60,
+      "is_met": false,
+      "completion_percentage": 80,
+      "video_card": null
+    }
+  ]
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/quiz-requirements/">All Quiz Video Requirements endpoints</a>
+  </main>
+</body>
+</html>

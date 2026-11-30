@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get livestream playback | OptiFlowz API</title>
+  <meta name="description" content="Returns live HLS playback or DVR playback from the current unfinished recording.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/live-streams/get-livestream-playback/">
+  <meta property="og:title" content="Get livestream playback | OptiFlowz API">
+  <meta property="og:description" content="Returns live HLS playback or DVR playback from the current unfinished recording.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/live-streams/get-livestream-playback/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="live-streams" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/live-streams/">Live Streams</a></nav>
+<h1>Get livestream playback</h1>
+<p class="page-intro">Returns live HLS playback or DVR playback from the current unfinished recording.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/live-streams/:liveStreamId/playback</code><span class="access-label">Auth</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer access JWT required, including public and unlisted livestreams. Private streams require the actual owner; management permissions do not override viewing visibility.</p></section>
+    <section class="detail-block"><h2>Request body</h2><p>None. No query parameters.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>Requires application status live or disconnected and Mux status active. DVR playback requires access to the current recording’s audience (404 otherwise) and uses its playback ID and policy; never a previous recording. Non-DVR uses the live playback ID. Finished recordings use the video playback route with a Bearer access JWT.</p></section>
+    <section class="detail-block"><h2>Tokens</h2><p>Non-DVR uses playback_mode: live and playback_source: live_stream; video_id may be null. Public playback returns empty tokens and null expires_at. Signed tokens last one hour; expiry is Unix seconds. Only authenticated viewers with stream access can request these tokens.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "livestream_id": "11111111-1111-4111-8111-111111111111",
+  "video_id": "33333333-3333-4333-8333-333333333333",
+  "status": "live",
+  "dvr_enabled": true,
+  "playback_mode": "dvr",
+  "playback_source": "asset",
+  "mux_playback_id": "playback-id",
+  "playback_policy": "signed",
+  "stream_url": "https://stream.mux.com/playback-id.m3u8?token=\u2026",
+  "tokens": {
+    "playback": "\u2026",
+    "thumbnail": "\u2026",
+    "storyboard": "\u2026"
+  },
+  "expires_at": 1790877600
+}</pre></section>
+    <section class="detail-block"><h2>Errors</h2><p>404 unavailable/inaccessible stream; 409 not playable or DVR recording not ready; 503 invalid policy or missing signing configuration.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/live-streams/">All Live Streams endpoints</a>
+  </main>
+</body>
+</html>

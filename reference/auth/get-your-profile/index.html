@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get your profile | OptiFlowz API</title>
+  <meta name="description" content="Returns the authenticated profile and active roles ordered by hierarchy.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/auth/get-your-profile/">
+  <meta property="og:title" content="Get your profile | OptiFlowz API">
+  <meta property="og:description" content="Returns the authenticated profile and active roles ordered by hierarchy.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/auth/get-your-profile/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="auth" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/auth/">Auth</a></nav>
+<h1>Get your profile</h1>
+<p class="page-intro">Returns the authenticated profile and active roles ordered by hierarchy.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/auth/me</code><span class="access-label">Auth</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Send a valid Bearer access JWT.</p></section>
+    <section class="detail-block"><h2>Headers</h2><p><code>Authorization: Bearer token</code></p></section>
+    <section class="detail-block"><h2>Request body</h2><p>None.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "user": {
+    "email": "user@example.com",
+    "full_name": "Example User",
+    "image_url": null,
+    "description": null,
+    "eaes_member": false,
+    "is_2fa_enabled": false,
+    "login_methods": {
+      "password": true,
+      "google": false
+    },
+    "roles": [
+      {
+        "id": 4,
+        "name": "Editor"
+      }
+    ]
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/auth/">All Auth endpoints</a>
+  </main>
+</body>
+</html>

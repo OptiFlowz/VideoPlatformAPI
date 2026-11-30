@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get channel analytics | OptiFlowz API</title>
+  <meta name="description" content="Returns aggregate performance totals across videos uploaded by the authenticated user.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/analytics/get-channel-analytics/">
+  <meta property="og:title" content="Get channel analytics | OptiFlowz API">
+  <meta property="og:description" content="Returns aggregate performance totals across videos uploaded by the authenticated user.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/analytics/get-channel-analytics/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="analytics" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/analytics/">Analytics</a></nav>
+<h1>Get channel analytics</h1>
+<p class="page-intro">Returns aggregate performance totals across videos uploaded by the authenticated user.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/analytics/channel/overview</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>analytics.channel_own.read</code>.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>fromDate</code>, <code>toDate</code> (optional date/time values)</p></section>
+    <section class="detail-block"><h2>Scope</h2><p>The channel is inferred from the JWT user ID.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "channelOverview": {
+    "totalViews": 12840,
+    "firstTimeViews": 7611,
+    "totalWatchTime": 1428840,
+    "totalLikes": 1626,
+    "totalDislikes": 48,
+    "totalComments": 438,
+    "avgWatchTimePerViewer": 188
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/analytics/">All Analytics endpoints</a>
+  </main>
+</body>
+</html>

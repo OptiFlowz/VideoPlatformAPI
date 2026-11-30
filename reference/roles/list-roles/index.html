@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List roles | OptiFlowz API</title>
+  <meta name="description" content="Lists roles in hierarchy order, with permissions, member counts, and whether the caller may update or delete each role.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/roles/list-roles/">
+  <meta property="og:title" content="List roles | OptiFlowz API">
+  <meta property="og:description" content="Lists roles in hierarchy order, with permissions, member counts, and whether the caller may update or delete each role.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/roles/list-roles/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="roles" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/roles/">Roles</a></nav>
+<h1>List roles</h1>
+<p class="page-intro">Lists roles in hierarchy order, with permissions, member counts, and whether the caller may update or delete each role.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/roles</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>roles.get</code>. The <code>can_update</code> and <code>can_delete</code> flags also require <code>roles.manage</code> and the applicable role hierarchy checks.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p>Returns all roles.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "roles": [
+    {
+      "id": "4",
+      "name": "Editor",
+      "description": "Video editors",
+      "color": "#5865F2",
+      "position": 10,
+      "is_system": false,
+      "is_default": false,
+      "is_owner": false,
+      "member_count": 0,
+      "permissions": [
+        {
+          "id": "1",
+          "key": "videos.create",
+          "effect": "allow",
+          "group_name": "Videos",
+          "resource_type": "video",
+          "risk_level": "medium"
+        }
+      ],
+      "can_update": true,
+      "can_delete": true
+    }
+  ]
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/roles/">All Roles endpoints</a>
+  </main>
+</body>
+</html>

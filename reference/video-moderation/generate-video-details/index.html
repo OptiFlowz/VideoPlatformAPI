@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate video details | OptiFlowz API</title>
+  <meta name="description" content="Generates a suggested set of video details from the transcript/subtitle.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/video-moderation/generate-video-details/">
+  <meta property="og:title" content="Generate video details | OptiFlowz API">
+  <meta property="og:description" content="Generates a suggested set of video details from the transcript/subtitle.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/video-moderation/generate-video-details/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="video-moderation" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/video-moderation/">Video Moderation</a></nav>
+<h1>Generate video details</h1>
+<p class="page-intro">Generates a suggested set of video details from the transcript/subtitle.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/video-moderation/details/autogenerate/:videoId</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. <code>videos.update_own</code> for a resource you own, or <code>videos.update_any</code> for any resource.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>type</code></p></section>
+    <section class="detail-block"><h2>Integration</h2><p>n8n webhook for detail generation.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>Suggested title/description/tags.</p><pre>{
+  "title": "Suggested title",
+  "description": "Suggested description",
+  "tags": ["training", "education"],
+  "chapters": [
+    { "start": 0, "title": "Introduction" }
+  ]
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/video-moderation/">All Video Moderation endpoints</a>
+  </main>
+</body>
+</html>

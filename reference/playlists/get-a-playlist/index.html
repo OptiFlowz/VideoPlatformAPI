@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a playlist | OptiFlowz API</title>
+  <meta name="description" content="Returns one playlist&#x27;s details.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/playlists/get-a-playlist/">
+  <meta property="og:title" content="Get a playlist | OptiFlowz API">
+  <meta property="og:description" content="Returns one playlist&#x27;s details.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/playlists/get-a-playlist/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="playlists" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/playlists/">Playlists</a></nav>
+<h1>Get a playlist</h1>
+<p class="page-intro">Returns one playlist's details.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/playlists/:id</code><span class="access-label">Optional</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>You can omit the Authorization header. If supplied, the Bearer access JWT must be valid.</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p><code>id</code> - playlist ID.</p></section>
+    <section class="detail-block"><h2>Effect</h2><p>May return whether the user has saved the playlist.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>Playlist details.</p><pre>{
+  "id": "playlist_uuid",
+  "title": "Playlist title",
+  "description": "Description",
+  "thumbnail_url": "https://...",
+  "video_count": 8,
+  "saved": true,
+  "created_by": { "id": "user_uuid", "full_name": "Creator Name" }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/playlists/">All Playlists endpoints</a>
+  </main>
+</body>
+</html>

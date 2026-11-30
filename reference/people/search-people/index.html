@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search people | OptiFlowz API</title>
+  <meta name="description" content="Searches people/speakers.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/people/search-people/">
+  <meta property="og:title" content="Search people | OptiFlowz API">
+  <meta property="og:description" content="Searches people/speakers.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/people/search-people/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="people" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/people/">People</a></nav>
+<h1>Search people</h1>
+<p class="page-intro">Searches people/speakers.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/people/search</code><span class="access-label">Optional</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>You can omit the Authorization header. If supplied, the Bearer access JWT must be valid.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>q</code>, <code>limit</code>, <code>page</code></p></section>
+    <section class="detail-block"><h2>Note</h2><p>Uses full-text search and related video counts.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>Results and pagination.</p><pre>{
+  "people": [
+    {
+      "id": "person_uuid",
+      "name": "Speaker Name",
+      "image_url": "https://...",
+      "total_video_count": 12
+    }
+  ],
+  "pagination": { "page": 1, "limit": 20, "total": 5 }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/people/">All People endpoints</a>
+  </main>
+</body>
+</html>

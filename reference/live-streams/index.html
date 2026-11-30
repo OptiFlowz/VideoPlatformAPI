@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Streams | OptiFlowz API</title>
+  <meta name="description" content="Schedule broadcasts, manage encoder access, watch live or DVR, and browse recordings.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/live-streams/">
+  <meta property="og:title" content="Live Streams | OptiFlowz API">
+  <meta property="og:description" content="Schedule broadcasts, manage encoder access, watch live or DVR, and browse recordings.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/live-streams/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="live-streams">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Live Streams</h1><p class="page-intro">Schedule broadcasts, manage encoder access, watch live or DVR, and browse recordings.</p><div class="index-head"><h2>Endpoints <span>9</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/live-streams/create-a-livestream/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Create a livestream</strong><code>/api/live-streams</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/list-your-livestreams/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List your livestreams</strong><code>/api/live-streams/my/lives</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/list-livestream-cards-by-user/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List livestream cards by user</strong><code>/api/live-streams/users/:userId/cards</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/update-a-livestream/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a livestream</strong><code>/api/live-streams/:liveStreamId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/set-a-livestream-thumbnail/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Set a livestream thumbnail</strong><code>/api/live-streams/:liveStreamId/thumbnail</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/get-encoder-credentials/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get encoder credentials</strong><code>/api/live-streams/:liveStreamId/streaming-details</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/get-livestream-playback/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Get livestream playback</strong><code>/api/live-streams/:liveStreamId/playback</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/get-a-livestream/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a livestream</strong><code>/api/live-streams/:liveStreamId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/live-streams/delete-a-livestream/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a livestream</strong><code>/api/live-streams/:liveStreamId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Stream details omit an inaccessible current recording (<code>video_id</code> and <code>current_recording</code> are null). Recording cards follow the video card audience rules.</p><p>All path IDs are UUIDs. Livestream details and playback require a Bearer token, including public/unlisted streams; private streams require the actual owner. Management permissions do not override viewing visibility. Public cards show only public content. visibility and playback_policy are independent. Creation returns 201; other successes return 200, with success: true. List, cards, update, streaming-details, playback, and details responses use Cache-Control: private, no-store.</p></section>
+  </main>
+</body>
+</html>

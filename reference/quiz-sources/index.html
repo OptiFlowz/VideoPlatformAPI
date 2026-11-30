@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Question Sources | OptiFlowz API</title>
+  <meta name="description" content="Configure random category quotas, point weights, and source ordering.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-sources/">
+  <meta property="og:title" content="Random Question Sources | OptiFlowz API">
+  <meta property="og:description" content="Configure random category quotas, point weights, and source ordering.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-sources/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-sources">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Random Question Sources</h1><p class="page-intro">Configure random category quotas, point weights, and source ordering.</p><div class="index-head"><h2>Endpoints <span>6</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>PUT</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/quiz-sources/add-a-question-source/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Add a question source</strong><code>/api/quizzes/:quizId/sources</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-sources/replace-question-sources/" data-method="PUT"><span class="verb put">PUT</span><span class="row-label"><strong>Replace question sources</strong><code>/api/quizzes/:quizId/sources</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-sources/list-question-sources/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List question sources</strong><code>/api/quizzes/:quizId/sources</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-sources/get-a-question-source/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a question source</strong><code>/api/quizzes/:quizId/sources/:sourceId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-sources/update-a-question-source/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a question source</strong><code>/api/quizzes/:quizId/sources/:sourceId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-sources/remove-a-question-source/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Remove a question source</strong><code>/api/quizzes/:quizId/sources/:sourceId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>A source selects distinct questions from a category owned by the quiz author, or uncategorized questions when category_id is null. All fixed questions are excluded from random selection. Quotas and selected-question completeness are checked at attempt creation, which can return 422.</p></section>
+  </main>
+</body>
+</html>

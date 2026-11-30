@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete a question | OptiFlowz API</title>
+  <meta name="description" content="Deletes a bank question and its current relationships.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/questions/delete-a-question/">
+  <meta property="og:title" content="Delete a question | OptiFlowz API">
+  <meta property="og:description" content="Deletes a bank question and its current relationships.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/questions/delete-a-question/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="questions" data-method="DELETE">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/questions/">Question Bank</a></nav>
+<h1>Delete a question</h1>
+<p class="page-intro">Deletes a bank question and its current relationships.</p>
+<div class="signature"><span class="verb delete">DELETE</span><code class="path">/api/quizzes/questions/:questionId</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>questions.delete_any</code> or <code>questions.delete_own</code>. The own permission is scoped to the resource owner; any permits access across owners.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>No body. Fixed quiz links are removed and derived counts update. Saved attempt snapshots remain; their question_id may become null.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "deleted": true
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/questions/">All Question Bank endpoints</a>
+  </main>
+</body>
+</html>

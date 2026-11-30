@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find similar videos | OptiFlowz API</title>
+  <meta name="description" content="Returns similar videos by categories and tags.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/videos/find-similar-videos/">
+  <meta property="og:title" content="Find similar videos | OptiFlowz API">
+  <meta property="og:description" content="Returns similar videos by categories and tags.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/videos/find-similar-videos/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="videos" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/videos/">Videos</a></nav>
+<h1>Find similar videos</h1>
+<p class="page-intro">Returns similar videos by categories and tags.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/videos/:id/similar</code><span class="access-label">Auth</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Visibility</h2><p>The source must be ready and published/public or uploaded by the caller. The current unfinished recording of a live/disconnected stream also qualifies under the stream’s visibility. Both the source and candidates must be discoverable by the caller under the video card audience rules. Returned candidates are public, ready, and published. Inaccessible sources return an empty list.</p></section>
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer access JWT required. A missing or invalid token returns 401.</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p><code>id</code> - video ID</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>limit</code>, <code>page</code></p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>Similar video list.</p><pre>{
+  "videos": [
+    {
+      "id": "video_uuid",
+      "title": "Similar video",
+      "thumbnail_url": "https://...",
+      "matched_tags": ["training"]
+    }
+  ],
+  "pagination": { "page": 1, "limit": 12 }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/videos/">All Videos endpoints</a>
+  </main>
+</body>
+</html>

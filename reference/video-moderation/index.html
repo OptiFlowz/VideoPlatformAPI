@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Moderation | OptiFlowz API</title>
+  <meta name="description" content="Video metadata, thumbnails, subtitles, Mux track management, and generated details.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/video-moderation/">
+  <meta property="og:title" content="Video Moderation | OptiFlowz API">
+  <meta property="og:description" content="Video metadata, thumbnails, subtitles, Mux track management, and generated details.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/video-moderation/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="video-moderation">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Video Moderation</h1><p class="page-intro">Video metadata, thumbnails, subtitles, Mux track management, and generated details.</p><div class="index-head"><h2>Endpoints <span>13</span></h2><label>Method <select id="method"><option value="">All methods</option><option>GET</option><option>POST</option><option>DELETE</option><option>PATCH</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/video-moderation/get-a-subtitle/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a subtitle</strong><code>/api/video-moderation/subtitle/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/replace-a-subtitle-file/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Replace a subtitle file</strong><code>/api/video-moderation/subtitle/replace/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/replace-subtitle-text/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Replace subtitle text</strong><code>/api/video-moderation/subtitle/replacev2/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/delete-a-subtitle/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a subtitle</strong><code>/api/video-moderation/subtitle/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/generate-a-subtitle/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Generate a subtitle</strong><code>/api/video-moderation/subtitle/autogenerate/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/preview-a-generated-subtitle/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Preview a generated subtitle</strong><code>/api/video-moderation/subtitle/autogenerate/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/generate-video-details/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Generate video details</strong><code>/api/video-moderation/details/autogenerate/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/update-video-details/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update video details</strong><code>/api/video-moderation/video-details/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/set-a-video-thumbnail/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Set a video thumbnail</strong><code>/api/video-moderation/:videoId/thumbnail</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/list-your-videos/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List your videos</strong><code>/api/video-moderation/my/videos</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/delete-a-video/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a video</strong><code>/api/video-moderation/video/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/generate-chapters/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Generate chapters</strong><code>/api/video-moderation/generate-chapters</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/video-moderation/change-playback-policy/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Change playback policy</strong><code>/api/video-moderation/:videoId/playback-policy</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+  </main>
+</body>
+</html>

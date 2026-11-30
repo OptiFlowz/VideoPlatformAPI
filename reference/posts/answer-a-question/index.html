@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Answer a question | OptiFlowz API</title>
+  <meta name="description" content="Records the caller’s first answer set to a questioner.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/posts/answer-a-question/">
+  <meta property="og:title" content="Answer a question | OptiFlowz API">
+  <meta property="og:description" content="Records the caller’s first answer set to a questioner.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/posts/answer-a-question/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="posts" data-method="POST">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/posts/">Posts</a></nav>
+<h1>Answer a question</h1>
+<p class="page-intro">Records the caller’s first answer set to a questioner.</p>
+<div class="signature"><span class="verb post">POST</span><code class="path">/api/posts/:postId/blocks/:blockId/answer</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>posts.questioner.answer</code>.</p></section>
+    <section class="detail-block"><h2>Request body</h2><pre>{
+  "option_ids": [
+    "22222222-2222-4222-8222-222222222222"
+  ]
+}</pre><p>Alternatively send a single option_id. Arrays contain 1–20 distinct UUIDs; a questioner with one correct option accepts one choice only.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>The first answer set is final. Retrying the same set in any order succeeds; changing it returns 409. All options must belong to the specified block. remove is not accepted.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "post_id": "11111111-1111-4111-8111-111111111111",
+  "block_id": "33333333-3333-4333-8333-333333333333",
+  "selected_option_id": "22222222-2222-4222-8222-222222222222",
+  "selected_option_ids": [
+    "22222222-2222-4222-8222-222222222222"
+  ],
+  "has_responses": true,
+  "total_answers": 1,
+  "is_correct": true,
+  "correct_option_ids": [
+    "22222222-2222-4222-8222-222222222222"
+  ],
+  "options": [
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "text": "Basics",
+      "image_url": null,
+      "position": 0,
+      "answer_count": 1,
+      "is_selected": true,
+      "is_correct": true
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "text": "Advanced",
+      "image_url": null,
+      "position": 1,
+      "answer_count": 0,
+      "is_selected": false,
+      "is_correct": false
+    }
+  ]
+}</pre><p>total_answers counts selected options, not people. is_correct requires exactly the full correct set.</p></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/posts/">All Posts endpoints</a>
+  </main>
+</body>
+</html>

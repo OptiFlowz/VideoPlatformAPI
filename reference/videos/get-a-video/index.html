@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a video | OptiFlowz API</title>
+  <meta name="description" content="Returns details and records a view for an accessible video. An audience restriction returns 404 even when a locked card is visible.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/videos/get-a-video/">
+  <meta property="og:title" content="Get a video | OptiFlowz API">
+  <meta property="og:description" content="Returns details and records a view for an accessible video. An audience restriction returns 404 even when a locked card is visible.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/videos/get-a-video/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="videos" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/videos/">Videos</a></nav>
+<h1>Get a video</h1>
+<p class="page-intro">Returns details and records a view for an accessible video. An audience restriction returns 404 even when a locked card is visible.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/videos/:id</code><span class="access-label">Auth</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer access JWT required. A missing or invalid token returns 401.</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p><code>id</code> - video ID</p></section>
+    <section class="detail-block"><h2>Effect</h2><p>Returns progress_seconds, percentage_watched, user_reaction, and view tracking data. Includes at most five public playlists, ordered by featured status then views; counts exclude unpublished videos. Playlist thumbnail responses may include media_expires_at.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><p>The video is returned directly. Fetch stream credentials separately with POST /api/videos/:id/playback. Signed image URLs expire after one hour; media_expires_at is Unix seconds (null for public playback).</p><pre>{
+  "id": "11111111-1111-4111-8111-111111111111",
+  "title": "Video title",
+  "thumbnail_url": null,
+  "mux_thumbnail_url": "https://image.mux.com/playback-id/thumbnail.webp?token=\u2026",
+  "preview_url": "https://image.mux.com/playback-id/animated.webp?token=\u2026",
+  "media_expires_at": 1789300800,
+  "duration_seconds": 420,
+  "view_count": 12,
+  "created_at": "2026-09-13T10:00:00.000Z",
+  "uploader_name": "Example User",
+  "people": [],
+  "mux_playback_id": "playback-id",
+  "mux_status": "ready",
+  "published_at": "2026-09-29T10:00:00.000Z",
+  "progress_seconds": 0,
+  "percentage_watched": 0,
+  "user_reaction": 0,
+  "playback_policy": "signed",
+  "mux_thumbnail_time": 12.5,
+  "description": "Full description",
+  "tags": [
+    "education"
+  ],
+  "like_count": 4,
+  "dislike_count": 0,
+  "visibility": "public",
+  "audience_mode": "everyone",
+  "allowed_role_ids": [],
+  "show_locked_card": true,
+  "chapters": [
+    {
+      "title": "Introduction",
+      "startTime": 0,
+      "thumbnail_url": "https://image.mux.com/playback-id/thumbnail.webp?token=\u2026"
+    }
+  ],
+  "categories": [],
+  "playlists": [],
+  "comment_count": 0,
+  "view": {
+    "view_id": "11111111-1111-4111-8111-111111111111",
+    "last_seq": 0,
+    "counted": true
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/videos/">All Videos endpoints</a>
+  </main>
+</body>
+</html>

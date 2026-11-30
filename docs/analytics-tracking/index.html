@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics &amp; Tracking | OptiFlowz API</title>
+  <meta name="description" content="How view sessions, watch time, audience dimensions, engagement, and reports are derived.">
+  <link rel="canonical" href="https://api.optiflowz.com/docs/analytics-tracking/">
+  <meta property="og:title" content="Analytics &amp; Tracking | OptiFlowz API">
+  <meta property="og:description" content="How view sessions, watch time, audience dimensions, engagement, and reports are derived.">
+  <meta property="og:url" content="https://api.optiflowz.com/docs/analytics-tracking/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-guide="analytics-tracking">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a></nav>
+        <h1>Analytics &amp; Tracking</h1>
+        <p class="intro">How view sessions, watch time, audience dimensions, engagement, and reports are derived.</p>
+
+        <div class="doc-section">
+          <h2>Playback tracking flow</h2>
+          <div class="flow-list">
+            <div class="flow-step"><span class="flow-number">1</span><div><h3>Start or reuse a view</h3><p>Opening a video creates a <code>video_views</code> session or reuses a matching session created within the previous two hours, avoiding duplicate view-count increments.</p></div></div>
+            <div class="flow-step"><span class="flow-number">2</span><div><h3>Identify the viewer</h3><p>Authenticated sessions use the user ID. Anonymous sessions use an HMAC-hashed IP plus user agent; raw IP is used only for the location lookup before hashing.</p></div></div>
+            <div class="flow-step"><span class="flow-number">3</span><div><h3>Enrich dimensions</h3><p>Country, ISO country code, city, and user agent are stored with the view so geographic, device, and operating-system breakdowns can be calculated.</p></div></div>
+            <div class="flow-step"><span class="flow-number">4</span><div><h3>Accumulate watch time</h3><p><code>POST /api/videos/heartbeat</code> accepts sequential heartbeat numbers and only counts playing time. Each delta is capped to protect totals from delayed or duplicated requests.</p></div></div>
+            <div class="flow-step"><span class="flow-number">5</span><div><h3>Update user progress</h3><p>For authenticated viewers, counted heartbeat time is also accumulated in <code>watch_progress</code> for history, continue watching, recommendations, and quiz requirements.</p></div></div>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Available metrics</h2>
+          <div class="doc-grid">
+            <div class="doc-card"><h3>Performance</h3><p>Total and first-time views, total watch time, average watch time per viewer, likes, dislikes, and comments.</p></div>
+            <div class="doc-card"><h3>Audience</h3><p>Device split, operating-system split, and a country/city geographic breakdown derived from captured view dimensions.</p></div>
+            <div class="doc-card"><h3>Retention</h3><p>Completion buckets group viewers below 25%, through intermediate ranges, and above 95% completion.</p></div>
+            <div class="doc-card"><h3>Engagement</h3><p>Video engagement compares accumulated watch time with video duration. Channel analytics also returns average engagement per uploaded video.</p></div>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Query model</h2>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>Scope</th><th>Identity</th><th>Filters</th><th>Authorization</th></tr></thead>
+              <tbody>
+                <tr><td>Video analytics</td><td><code>:videoId</code> path parameter</td><td><code>fromDate</code>, <code>toDate</code>; time-series routes also accept <code>groupBy=day|week|month</code>.</td><td>analytics.video_own.read for an owned video, or analytics.video_any.read.</td></tr>
+                <tr><td>Channel analytics</td><td>Uploader ID from the JWT</td><td>The same optional date range and time grouping.</td><td>analytics.channel_own.read; includes videos uploaded by the caller.</td></tr>
+                <tr><td>Platform analytics</td><td><code>/api/analytics/platform/*</code></td><td>Optional date range; time series also accept groupBy.</td><td>analytics.platform.read.</td></tr>
+                <tr><td>PDF report</td><td>Platform report scope</td><td><code>range</code>, <code>from</code>, <code>to</code>, <code>groupBy</code>, visibility, and timezone controls.</td><td>reports.analytics.export.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="doc-callout">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-reports"></use></svg>
+          <div><strong>Operational metrics and export share the same source</strong><p>Interactive analytics handlers and Puppeteer-generated PDF reports both aggregate PostgreSQL view, reaction, comment, user, and video data, while serving different presentation needs.</p></div>
+        </div>
+  </main>
+</body>
+</html>

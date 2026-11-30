@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Video Requirements | OptiFlowz API</title>
+  <meta name="description" content="Configure video watch prerequisites and inspect participant completion.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-requirements/">
+  <meta property="og:title" content="Quiz Video Requirements | OptiFlowz API">
+  <meta property="og:description" content="Configure video watch prerequisites and inspect participant completion.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-requirements/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-requirements">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Quiz Video Requirements</h1><p class="page-intro">Configure video watch prerequisites and inspect participant completion.</p><div class="index-head"><h2>Endpoints <span>7</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/quiz-requirements/create-a-video-requirement/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Create a video requirement</strong><code>/api/quizzes/quiz-requirements</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-requirements/list-video-requirements/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List video requirements</strong><code>/api/quizzes/quiz-requirements</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-requirements/get-a-video-requirement/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a video requirement</strong><code>/api/quizzes/quiz-requirements/:quizId/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-requirements/update-a-video-requirement/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a video requirement</strong><code>/api/quizzes/quiz-requirements/:quizId/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-requirements/delete-a-video-requirement/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a video requirement</strong><code>/api/quizzes/quiz-requirements/:quizId/:videoId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-requirements/check-video-requirements/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Check video requirements</strong><code>/api/quizzes/quiz-requirements/:quizId/check</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/quiz-requirements/get-requirement-progress/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get requirement progress</strong><code>/api/quizzes/quiz-requirements/:quizId/progress</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Management access follows quiz read/update permissions and quiz ownership. Participants use check/progress for published quizzes. Only active requirements gate eligibility or starting an attempt; reads never record watch time.</p></section>
+  </main>
+</body>
+</html>

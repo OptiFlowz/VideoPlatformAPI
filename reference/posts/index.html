@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts | OptiFlowz API</title>
+  <meta name="description" content="Community posts, content blocks, polls, questioners, and reactions.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/posts/">
+  <meta property="og:title" content="Posts | OptiFlowz API">
+  <meta property="og:description" content="Community posts, content blocks, polls, questioners, and reactions.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/posts/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="posts">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Posts</h1><p class="page-intro">Community posts, content blocks, polls, questioners, and reactions.</p><div class="index-head"><h2>Endpoints <span>19</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/posts/create-a-post/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Create a post</strong><code>/api/posts</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/list-your-posts/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List your posts</strong><code>/api/posts/my</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/list-posts-by-user/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List posts by user</strong><code>/api/posts/:userId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/get-recommended-posts/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Get recommended posts</strong><code>/api/posts/recommended</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/get-a-post/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a post</strong><code>/api/posts/details/:postId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/update-a-post/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a post</strong><code>/api/posts/:postId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/delete-a-post/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a post</strong><code>/api/posts/:postId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/add-a-post-block/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Add a post block</strong><code>/api/posts/:postId/blocks</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/update-a-post-block/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a post block</strong><code>/api/posts/:postId/blocks/:blockId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/remove-a-post-block/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Remove a post block</strong><code>/api/posts/:postId/blocks/:blockId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/add-an-option/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Add an option</strong><code>/api/posts/:postId/blocks/:blockId/options</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/update-an-option/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update an option</strong><code>/api/posts/:postId/blocks/:blockId/options/:optionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/remove-an-option/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Remove an option</strong><code>/api/posts/:postId/blocks/:blockId/options/:optionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/remove-an-option-image/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Remove an option image</strong><code>/api/posts/:postId/blocks/:blockId/options/:optionId/image</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/like-a-post/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Like a post</strong><code>/api/posts/:postId/like</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/dislike-a-post/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Dislike a post</strong><code>/api/posts/:postId/dislike</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/vote-in-a-poll/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Vote in a poll</strong><code>/api/posts/:postId/blocks/:blockId/vote</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/answer-a-question/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Answer a question</strong><code>/api/posts/:postId/blocks/:blockId/answer</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/posts/list-post-comments/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List post comments</strong><code>/api/posts/:postId/comments</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Create metadata first, then append blocks. All mutations require authentication and their listed permissions. Public reads allow optional authentication; private post access requires the author or posts.update_any. Post details, personal and channel lists, and recommendations use <code>Cache-Control: private, no-store</code>. Posts expose author_full_name, author_image_url, like_count, dislike_count, and user_reaction (1, -1, or 0). Video blocks include authorized video_card data; post access never grants access to another user’s private video.</p></section>
+  </main>
+</body>
+</html>

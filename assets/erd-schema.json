@@ -1,0 +1,3832 @@
+{
+  "tables": [
+    {
+      "name": "auth_identities",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "provider_user_id",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "color",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "number",
+          "type": "numeric",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "certificate_number_counters",
+      "columns": [
+        {
+          "name": "year",
+          "type": "integer",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "last_number",
+          "type": "bigint",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "certificate_templates",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "name",
+          "type": "character varying(255)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "html_template",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "css_template",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "page_format",
+          "type": "character varying(20)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "orientation",
+          "type": "character varying(20)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_system",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_default",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "certificates",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "quiz_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "quiz_attempt_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "certificate_template_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "certificate_number",
+          "type": "character varying(100)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "status",
+          "type": "certificate_status",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "data_snapshot",
+          "type": "jsonb",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "template_snapshot",
+          "type": "jsonb",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "issued_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "collection_playlists",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "collection_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "playlist_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "collections",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "title",
+          "type": "character varying(255)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "visibility",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "subheading",
+          "type": "character varying(255)",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "is_featured",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "comment_reactions",
+      "columns": [
+        {
+          "name": "comment_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "reaction",
+          "type": "smallint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "live_streams",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "mux_status",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "dvr_enabled",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "scheduled_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "ended_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "connected_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "disconnected_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_live_stream_id",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "mux_live_playback_id",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "mux_event_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "visibility",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "playback_policy",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "mux_active_asset_id",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_session_ended_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_deleted_asset_ids",
+          "type": "text[]",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "mux_playback_id_pending_deletion",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "notes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "timestamp",
+          "type": "double precision",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "color",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "password_resets",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "token",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "used",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "image_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "search_vector",
+          "type": "tsvector",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "permissions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "group_name",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "resource_type",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "risk_level",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "pgmigrations",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "name",
+          "type": "character varying(255)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "run_on",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "playlist_items",
+      "columns": [
+        {
+          "name": "playlist_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "added_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "playlist_saves",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "playlist_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "playlist_views",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "playlist_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "ip_address",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "user_agent",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "playlists",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "view_count",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "save_count",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "tags",
+          "type": "text[]",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "search_vector",
+          "type": "tsvector",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "featured",
+          "type": "boolean",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "poll_options",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "block_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "image_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "poll_votes",
+      "columns": [
+        {
+          "name": "option_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "post_blocks",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "post_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "content",
+          "type": "jsonb",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "post_comment_reactions",
+      "columns": [
+        {
+          "name": "comment_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "reaction",
+          "type": "smallint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "post_comments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "post_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "parent_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "is_deleted",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "like_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "dislike_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "reply_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "post_reactions",
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "reaction",
+          "type": "smallint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "posts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "like_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "dislike_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "question_categories",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "name",
+          "type": "character varying(255)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "question_matching_items",
+      "columns": [
+        {
+          "name": "question_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "item_no",
+          "type": "smallint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "correct_option_no",
+          "type": "smallint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "question_matching_options",
+      "columns": [
+        {
+          "name": "question_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "option_no",
+          "type": "smallint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "question_options",
+      "columns": [
+        {
+          "name": "question_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "option_no",
+          "type": "smallint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_correct",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "questioner_answers",
+      "columns": [
+        {
+          "name": "option_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "questioner_options",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "block_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "image_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "is_correct",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "questions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "type",
+          "type": "question_type",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "explanation",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "category_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "max_points",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "quiz_attempt_answers",
+      "columns": [
+        {
+          "name": "attempt_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "question_no",
+          "type": "integer",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "answer",
+          "type": "jsonb",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "checked_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "is_correct",
+          "type": "boolean",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "awarded_points",
+          "type": "numeric(10,2)",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "quiz_attempt_questions",
+      "columns": [
+        {
+          "name": "attempt_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "question_no",
+          "type": "integer",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "question_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "question_snapshot",
+          "type": "jsonb",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "max_points",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "quiz_attempts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "quiz_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "attempt_no",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "status",
+          "type": "quiz_attempt_status",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "earned_points",
+          "type": "numeric(10,2)",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "max_points",
+          "type": "numeric(10,2)",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "score_percentage",
+          "type": "numeric(5,2)",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "passed",
+          "type": "boolean",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "settings_snapshot",
+          "type": "jsonb",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "quiz_questions",
+      "columns": [
+        {
+          "name": "quiz_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "question_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "max_points",
+          "type": "numeric(10,2)",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "quiz_requirements",
+      "columns": [
+        {
+          "name": "quiz_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "min_watch_percentage",
+          "type": "numeric(5,2)",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "min_watch_seconds",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_active",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "quiz_sources",
+      "columns": [
+        {
+          "name": "quiz_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "category_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "question_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "max_points",
+          "type": "numeric(10,2)",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "quizzes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "title",
+          "type": "character varying(255)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "status",
+          "type": "quiz_status",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "question_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "time_limit_seconds",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "max_attempts",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "passing_score_percentage",
+          "type": "numeric(5,2)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "shuffle_questions",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "shuffle_options",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "min_answered_percentage",
+          "type": "numeric(5,2)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "min_correct_percentage",
+          "type": "numeric(5,2)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "correctness_visibility",
+          "type": "feedback_visibility",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "correct_answers_visibility",
+          "type": "feedback_visibility",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "explanation_visibility",
+          "type": "feedback_visibility",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "explanation_incorrect_only",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "allow_answer_changes_after_check",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "allow_attempt_review",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "show_final_score",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "scoring_mode",
+          "type": "quiz_scoring_mode",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "questions_per_page",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "certificate_template_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "role_permissions",
+      "columns": [
+        {
+          "name": "role_id",
+          "type": "bigint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "permission_id",
+          "type": "bigint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "effect",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "roles",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "color",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_system",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_default",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_owner",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "user_roles",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "role_id",
+          "type": "bigint",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "assigned_by",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "assigned_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "email",
+          "type": "citext",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "password_hash",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "full_name",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "email_verified_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "last_login_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "image_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "eaes_member",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "authz_version",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "is_2fa_enabled",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "totp_secret_encrypted",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "totp_last_used_step",
+          "type": "bigint",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "video_allowed_roles",
+      "columns": [
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "role_id",
+          "type": "bigint",
+          "nullable": false,
+          "primary": true
+        }
+      ]
+    },
+    {
+      "name": "video_categories",
+      "columns": [
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "category_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        }
+      ]
+    },
+    {
+      "name": "video_chairs",
+      "columns": [
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "person_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "type",
+          "type": "numeric",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "video_comments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "parent_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "is_deleted",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "like_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "dislike_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "reply_count",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "video_documents_pg",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "source_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "document_type",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "language",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "source_revision",
+          "type": "bigint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "source_track_id",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "chunk_index",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "embedding",
+          "type": "vector(1536)",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "embedding_model",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "index_version",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "content_hash",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "start_seconds",
+          "type": "double precision",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "end_seconds",
+          "type": "double precision",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "video_indexing_jobs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "source_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "requested_revision",
+          "type": "bigint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "source_track_id",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "attempts",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "max_attempts",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "available_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "locked_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "locked_until",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "lease_token",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "last_error",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "video_indexing_sources",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "document_type",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "language",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "source_track_id",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "desired_revision",
+          "type": "bigint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "indexed_revision",
+          "type": "bigint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "video_reactions",
+      "columns": [
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "reaction",
+          "type": "smallint",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "video_views",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "ip_address",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "watch_duration",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "user_agent",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "last_heartbeat_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "last_seq",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "country_iso",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "videos",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "thumbnail_url",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "duration_seconds",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_asset_id",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_playback_id",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_upload_id",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_status",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "uploaded_by",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "tags",
+          "type": "text[]",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "search_vector",
+          "type": "tsvector",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "view_count",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "like_count",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "dislike_count",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "published_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "chapters",
+          "type": "jsonb",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "visibility",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "playback_policy",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "mux_playback_id_pending_deletion",
+          "type": "text",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_thumbnail_time",
+          "type": "double precision",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "live_stream_id",
+          "type": "uuid",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_asset_event_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_recording_started_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "mux_recording_completed_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "audience_mode",
+          "type": "text",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "show_locked_card",
+          "type": "boolean",
+          "nullable": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "name": "watch_progress",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "video_id",
+          "type": "uuid",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "progress_seconds",
+          "type": "integer",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "percentage_watched",
+          "type": "numeric(5,2)",
+          "nullable": true,
+          "primary": false
+        },
+        {
+          "name": "last_watched_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "primary": false
+        },
+        {
+          "name": "total_watch_seconds",
+          "type": "integer",
+          "nullable": true,
+          "primary": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "auth_identities_user_id_fkey",
+      "source": "auth_identities",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "certificate_templates_user_id_fkey",
+      "source": "certificate_templates",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "certificates_certificate_template_id_fkey",
+      "source": "certificates",
+      "target": "certificate_templates",
+      "sourceColumns": [
+        "certificate_template_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "certificates_quiz_attempt_id_fkey",
+      "source": "certificates",
+      "target": "quiz_attempts",
+      "sourceColumns": [
+        "quiz_attempt_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "certificates_quiz_id_fkey",
+      "source": "certificates",
+      "target": "quizzes",
+      "sourceColumns": [
+        "quiz_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION"
+    },
+    {
+      "name": "certificates_user_id_fkey",
+      "source": "certificates",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION"
+    },
+    {
+      "name": "collection_playlists_collection_id_fkey",
+      "source": "collection_playlists",
+      "target": "collections",
+      "sourceColumns": [
+        "collection_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "collection_playlists_playlist_id_fkey",
+      "source": "collection_playlists",
+      "target": "playlists",
+      "sourceColumns": [
+        "playlist_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "collections_created_by_fkey",
+      "source": "collections",
+      "target": "users",
+      "sourceColumns": [
+        "created_by"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION"
+    },
+    {
+      "name": "comment_reactions_comment_id_fkey",
+      "source": "comment_reactions",
+      "target": "video_comments",
+      "sourceColumns": [
+        "comment_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "comment_reactions_user_id_fkey",
+      "source": "comment_reactions",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "live_streams_user_id_fkey",
+      "source": "live_streams",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "notes_user_id_fkey",
+      "source": "notes",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "notes_video_id_fkey",
+      "source": "notes",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "password_resets_user_id_fkey",
+      "source": "password_resets",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "playlist_items_playlist_fkey",
+      "source": "playlist_items",
+      "target": "playlists",
+      "sourceColumns": [
+        "playlist_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "playlist_items_video_fkey",
+      "source": "playlist_items",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "playlist_saves_playlist_id_fkey",
+      "source": "playlist_saves",
+      "target": "playlists",
+      "sourceColumns": [
+        "playlist_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "playlist_saves_user_id_fkey",
+      "source": "playlist_saves",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "fk_playlist_views_playlist",
+      "source": "playlist_views",
+      "target": "playlists",
+      "sourceColumns": [
+        "playlist_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "fk_playlist_views_user",
+      "source": "playlist_views",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "playlists_created_by_fkey",
+      "source": "playlists",
+      "target": "users",
+      "sourceColumns": [
+        "created_by"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "poll_options_block_id_fkey",
+      "source": "poll_options",
+      "target": "post_blocks",
+      "sourceColumns": [
+        "block_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "poll_votes_option_id_fkey",
+      "source": "poll_votes",
+      "target": "poll_options",
+      "sourceColumns": [
+        "option_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "poll_votes_user_id_fkey",
+      "source": "poll_votes",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_blocks_post_id_fkey",
+      "source": "post_blocks",
+      "target": "posts",
+      "sourceColumns": [
+        "post_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_comment_reactions_comment_id_fkey",
+      "source": "post_comment_reactions",
+      "target": "post_comments",
+      "sourceColumns": [
+        "comment_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_comment_reactions_user_id_fkey",
+      "source": "post_comment_reactions",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_comments_parent_id_fkey",
+      "source": "post_comments",
+      "target": "post_comments",
+      "sourceColumns": [
+        "parent_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_comments_post_id_fkey",
+      "source": "post_comments",
+      "target": "posts",
+      "sourceColumns": [
+        "post_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_comments_user_id_fkey",
+      "source": "post_comments",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_reactions_post_id_fkey",
+      "source": "post_reactions",
+      "target": "posts",
+      "sourceColumns": [
+        "post_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "post_reactions_user_id_fkey",
+      "source": "post_reactions",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "posts_user_id_fkey",
+      "source": "posts",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "question_categories_user_id_fkey",
+      "source": "question_categories",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "question_matching_items_correct_option_fkey",
+      "source": "question_matching_items",
+      "target": "question_matching_options",
+      "sourceColumns": [
+        "question_id",
+        "correct_option_no"
+      ],
+      "targetColumns": [
+        "question_id",
+        "option_no"
+      ],
+      "onDelete": "NO ACTION"
+    },
+    {
+      "name": "question_matching_items_question_id_fkey",
+      "source": "question_matching_items",
+      "target": "questions",
+      "sourceColumns": [
+        "question_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "question_matching_options_question_id_fkey",
+      "source": "question_matching_options",
+      "target": "questions",
+      "sourceColumns": [
+        "question_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "question_options_question_id_fkey",
+      "source": "question_options",
+      "target": "questions",
+      "sourceColumns": [
+        "question_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "questioner_answers_option_id_fkey",
+      "source": "questioner_answers",
+      "target": "questioner_options",
+      "sourceColumns": [
+        "option_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "questioner_answers_user_id_fkey",
+      "source": "questioner_answers",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "questioner_options_block_id_fkey",
+      "source": "questioner_options",
+      "target": "post_blocks",
+      "sourceColumns": [
+        "block_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "questions_category_id_fkey",
+      "source": "questions",
+      "target": "question_categories",
+      "sourceColumns": [
+        "category_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "questions_user_id_fkey",
+      "source": "questions",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_attempt_answers_question_fkey",
+      "source": "quiz_attempt_answers",
+      "target": "quiz_attempt_questions",
+      "sourceColumns": [
+        "attempt_id",
+        "question_no"
+      ],
+      "targetColumns": [
+        "attempt_id",
+        "question_no"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_attempt_questions_attempt_id_fkey",
+      "source": "quiz_attempt_questions",
+      "target": "quiz_attempts",
+      "sourceColumns": [
+        "attempt_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_attempt_questions_question_id_fkey",
+      "source": "quiz_attempt_questions",
+      "target": "questions",
+      "sourceColumns": [
+        "question_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "quiz_attempts_quiz_id_fkey",
+      "source": "quiz_attempts",
+      "target": "quizzes",
+      "sourceColumns": [
+        "quiz_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION"
+    },
+    {
+      "name": "quiz_attempts_user_id_fkey",
+      "source": "quiz_attempts",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION"
+    },
+    {
+      "name": "quiz_questions_question_id_fkey",
+      "source": "quiz_questions",
+      "target": "questions",
+      "sourceColumns": [
+        "question_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_questions_quiz_id_fkey",
+      "source": "quiz_questions",
+      "target": "quizzes",
+      "sourceColumns": [
+        "quiz_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_requirements_quiz_id_fkey",
+      "source": "quiz_requirements",
+      "target": "quizzes",
+      "sourceColumns": [
+        "quiz_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_requirements_video_id_fkey",
+      "source": "quiz_requirements",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_sources_category_id_fkey",
+      "source": "quiz_sources",
+      "target": "question_categories",
+      "sourceColumns": [
+        "category_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quiz_sources_quiz_id_fkey",
+      "source": "quiz_sources",
+      "target": "quizzes",
+      "sourceColumns": [
+        "quiz_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "quizzes_certificate_template_id_fkey",
+      "source": "quizzes",
+      "target": "certificate_templates",
+      "sourceColumns": [
+        "certificate_template_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "quizzes_user_id_fkey",
+      "source": "quizzes",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "role_permissions_permission_id_fkey",
+      "source": "role_permissions",
+      "target": "permissions",
+      "sourceColumns": [
+        "permission_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "role_permissions_role_id_fkey",
+      "source": "role_permissions",
+      "target": "roles",
+      "sourceColumns": [
+        "role_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "roles_created_by_fkey",
+      "source": "roles",
+      "target": "users",
+      "sourceColumns": [
+        "created_by"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "user_roles_assigned_by_fkey",
+      "source": "user_roles",
+      "target": "users",
+      "sourceColumns": [
+        "assigned_by"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "user_roles_role_id_fkey",
+      "source": "user_roles",
+      "target": "roles",
+      "sourceColumns": [
+        "role_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "user_roles_user_id_fkey",
+      "source": "user_roles",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_allowed_roles_role_id_fkey",
+      "source": "video_allowed_roles",
+      "target": "roles",
+      "sourceColumns": [
+        "role_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_allowed_roles_video_id_fkey",
+      "source": "video_allowed_roles",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_categories_category_id_fkey",
+      "source": "video_categories",
+      "target": "categories",
+      "sourceColumns": [
+        "category_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_categories_video_id_fkey",
+      "source": "video_categories",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_chairs_person_id_fkey",
+      "source": "video_chairs",
+      "target": "people",
+      "sourceColumns": [
+        "person_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_chairs_video_id_fkey",
+      "source": "video_chairs",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_comments_parent_id_fkey",
+      "source": "video_comments",
+      "target": "video_comments",
+      "sourceColumns": [
+        "parent_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_comments_user_id_fkey",
+      "source": "video_comments",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_comments_video_id_fkey",
+      "source": "video_comments",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_documents_source_fk",
+      "source": "video_documents_pg",
+      "target": "video_indexing_sources",
+      "sourceColumns": [
+        "source_id",
+        "video_id",
+        "document_type",
+        "language"
+      ],
+      "targetColumns": [
+        "id",
+        "video_id",
+        "document_type",
+        "language"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_indexing_jobs_source_id_fkey",
+      "source": "video_indexing_jobs",
+      "target": "video_indexing_sources",
+      "sourceColumns": [
+        "source_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_indexing_sources_video_id_fkey",
+      "source": "video_indexing_sources",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_reactions_user_id_fkey",
+      "source": "video_reactions",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_reactions_video_id_fkey",
+      "source": "video_reactions",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "video_views_user_id_fkey",
+      "source": "video_views",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "video_views_video_id_fkey",
+      "source": "video_views",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "videos_live_stream_id_fkey",
+      "source": "videos",
+      "target": "live_streams",
+      "sourceColumns": [
+        "live_stream_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "videos_uploaded_by_fkey",
+      "source": "videos",
+      "target": "users",
+      "sourceColumns": [
+        "uploaded_by"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL"
+    },
+    {
+      "name": "watch_progress_user_id_fkey",
+      "source": "watch_progress",
+      "target": "users",
+      "sourceColumns": [
+        "user_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    },
+    {
+      "name": "watch_progress_video_id_fkey",
+      "source": "watch_progress",
+      "target": "videos",
+      "sourceColumns": [
+        "video_id"
+      ],
+      "targetColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE"
+    }
+  ]
+}

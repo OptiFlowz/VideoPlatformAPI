@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List post comments | OptiFlowz API</title>
+  <meta name="description" content="Lists non-deleted top-level comments; totals exclude replies.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/posts/list-post-comments/">
+  <meta property="og:title" content="List post comments | OptiFlowz API">
+  <meta property="og:description" content="Lists non-deleted top-level comments; totals exclude replies.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/posts/list-post-comments/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="posts" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/posts/">Posts</a></nav>
+<h1>List post comments</h1>
+<p class="page-intro">Lists non-deleted top-level comments; totals exclude replies.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/posts/:postId/comments</code><span class="access-label">Optional</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>You can omit the Authorization header. If supplied, the Bearer access JWT must be valid.</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p><code>postId</code>: UUID. No body.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>page</code> (default 1), <code>limit</code> (1–100, default 20), <code>sort=new|top</code> (default new). top orders by likes, then newest.</p></section>
+    <section class="detail-block"><h2>Visibility</h2><p>Every operation checks post visibility: public posts, the author’s private posts, or posts readable with posts.update_any. Comment permissions do not grant access to private posts. Missing/inaccessible posts and missing/deleted comments return 404.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "comments": [
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "post_id": "11111111-1111-4111-8111-111111111111",
+      "user_id": "22222222-2222-4222-8222-222222222222",
+      "parent_id": null,
+      "content": "Thanks for sharing!",
+      "like_count": 0,
+      "dislike_count": 0,
+      "reply_count": 0,
+      "created_at": "2026-09-29T10:00:00.000Z",
+      "updated_at": "2026-09-29T10:00:00.000Z",
+      "author_full_name": "Example User",
+      "author_image_url": null,
+      "my_reaction": null
+    }
+  ],
+  "page": 1,
+  "limit": 20,
+  "total": 1,
+  "total_pages": 1
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/posts/">All Posts endpoints</a>
+  </main>
+</body>
+</html>

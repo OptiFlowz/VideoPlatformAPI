@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get video geographic breakdown | OptiFlowz API</title>
+  <meta name="description" content="Returns view totals grouped by country and city for an authorized video.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/analytics/get-video-geographic-breakdown/">
+  <meta property="og:title" content="Get video geographic breakdown | OptiFlowz API">
+  <meta property="og:description" content="Returns view totals grouped by country and city for an authorized video.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/analytics/get-video-geographic-breakdown/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="analytics" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/analytics/">Analytics</a></nav>
+<h1>Get video geographic breakdown</h1>
+<p class="page-intro">Returns view totals grouped by country and city for an authorized video.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/analytics/:videoId/geographic-breakdown</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. <code>analytics.video_own.read</code> for a resource you own, or <code>analytics.video_any.read</code> for any resource.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>fromDate</code>, <code>toDate</code> (optional)</p></section>
+    <section class="detail-block"><h2>Path parameters</h2><p><code>videoId</code> - video UUID.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "geographicBreakdown": {
+    "RS": {
+      "name": "Serbia",
+      "totalViews": 245,
+      "cities": { "Belgrade": 180, "Novi Sad": 65 }
+    }
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/analytics/">All Analytics endpoints</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List attempt questions | OptiFlowz API</title>
+  <meta name="description" content="Loads all snapshotted questions, saved answers and permitted feedback.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-attempts/list-attempt-questions/">
+  <meta property="og:title" content="List attempt questions | OptiFlowz API">
+  <meta property="og:description" content="Loads all snapshotted questions, saved answers and permitted feedback.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-attempts/list-attempt-questions/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-attempts" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/quiz-attempts/">Quiz Attempts</a></nav>
+<h1>List attempt questions</h1>
+<p class="page-intro">Loads all snapshotted questions, saved answers and permitted feedback.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/quiz-attempts/:attemptId/questions</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>quizzes.participate</code>.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>No pagination. Stable question_no order and saved shuffled option positions. Base question objects omit solutions and explanations; permitted values appear only in feedback. Deleted bank questions have question_id: null. Active unexpired attempts are readable; expired/submitted/timed_out attempts require allow_attempt_review=true, otherwise 403 ATTEMPT_REVIEW_NOT_ALLOWED. cancelled returns 409.</p></section>
+    <section class="detail-block"><h2>Review</h2><p>Expired in_progress may remain so until the worker commits: is_expired is true and can_edit false. GET never grades or finalizes. Submitted/timed_out responses add result with id, status, max_points, earned_points, score_percentage, passed, settings. show_final_score=false hides final scores/pass; never feedback stays hidden.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "attempt_id": "44444444-4444-4444-8444-444444444444",
+  "status": "in_progress",
+  "expires_at": null,
+  "is_expired": false,
+  "settings": {
+    "question_count": 1,
+    "questions_per_page": 1,
+    "time_limit_seconds": null,
+    "max_attempts": null,
+    "passing_score_percentage": 50,
+    "shuffle_questions": true,
+    "shuffle_options": true,
+    "certificate_template_id": null,
+    "min_answered_percentage": 0,
+    "min_correct_percentage": 0,
+    "correctness_visibility": "after_finish",
+    "correct_answers_visibility": "after_finish",
+    "explanation_visibility": "after_finish",
+    "explanation_incorrect_only": false,
+    "allow_answer_changes_after_check": false,
+    "allow_attempt_review": true,
+    "show_final_score": true,
+    "scoring_mode": "exact_match"
+  },
+  "questions": [
+    {
+      "question_no": 1,
+      "question_id": "44444444-4444-4444-8444-444444444444",
+      "type": "single_choice",
+      "content": "Which is a programming language?",
+      "max_points": 1,
+      "options": [
+        {
+          "option_no": 1,
+          "content": "Python",
+          "position": 1
+        },
+        {
+          "option_no": 2,
+          "content": "CSS",
+          "position": 2
+        }
+      ],
+      "matching_options": [],
+      "matching_items": [],
+      "answer": null,
+      "checked_at": null,
+      "updated_at": null,
+      "feedback": {},
+      "can_edit": true
+    }
+  ]
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/quiz-attempts/">All Quiz Attempts endpoints</a>
+  </main>
+</body>
+</html>

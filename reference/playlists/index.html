@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playlists | OptiFlowz API</title>
+  <meta name="description" content="Playlist search, featured lists, saved playlists, and playlist video browsing.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/playlists/">
+  <meta property="og:title" content="Playlists | OptiFlowz API">
+  <meta property="og:description" content="Playlist search, featured lists, saved playlists, and playlist video browsing.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/playlists/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="playlists">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Playlists</h1><p class="page-intro">Playlist search, featured lists, saved playlists, and playlist video browsing.</p><div class="index-head"><h2>Endpoints <span>6</span></h2><label>Method <select id="method"><option value="">All methods</option><option>GET</option><option>POST</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/playlists/search-playlists/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Search playlists</strong><code>/api/playlists/search</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/playlists/list-featured-playlists/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List featured playlists</strong><code>/api/playlists/featured</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/playlists/toggle-a-saved-playlist/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Toggle a saved playlist</strong><code>/api/playlists/:id/save</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/playlists/list-saved-playlists/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List saved playlists</strong><code>/api/playlists/user/saved</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/playlists/list-playlist-videos/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List playlist videos</strong><code>/api/playlists/:id/videos</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/playlists/get-a-playlist/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a playlist</strong><code>/api/playlists/:id</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Video lists, counts, and generated playlist thumbnails respect the viewer’s video card visibility, including the locked-card setting.</p><p>Playlist cards/details include thumbnail_url and media_expires_at. Custom playlist artwork takes priority; otherwise the first accessible ready video supplies its custom or generated thumbnail. Signed fallback images have an expiry in Unix seconds; custom/public images use null. Public video lists and counts exclude unpublished videos.</p></section>
+  </main>
+</body>
+</html>

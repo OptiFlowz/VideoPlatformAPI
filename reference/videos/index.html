@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos | OptiFlowz API</title>
+  <meta name="description" content="Search, playback details, upload initiation, progress, reactions, history, and recommendations.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/videos/">
+  <meta property="og:title" content="Videos | OptiFlowz API">
+  <meta property="og:description" content="Search, playback details, upload initiation, progress, reactions, history, and recommendations.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/videos/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="videos">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Videos</h1><p class="page-intro">Search, playback details, upload initiation, progress, reactions, history, and recommendations.</p><div class="index-head"><h2>Endpoints <span>20</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/videos/initiate-a-video-upload/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Initiate a video upload</strong><code>/api/videos/upload/initiate</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/record-a-playback-heartbeat/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Record a playback heartbeat</strong><code>/api/videos/heartbeat</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/receive-a-mux-webhook/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Receive a Mux webhook</strong><code>/api/videos/webhook/mux</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/search-videos/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Search videos</strong><code>/api/videos/search</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/list-trending-videos/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List trending videos</strong><code>/api/videos/trending</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/list-video-categories/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List video categories</strong><code>/api/videos/categories</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/get-watch-history/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get watch history</strong><code>/api/videos/user/history</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/continue-watching/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Continue watching</strong><code>/api/videos/user/continue</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/list-liked-videos/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List liked videos</strong><code>/api/videos/user/liked</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/get-recommendations/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get recommendations</strong><code>/api/videos/user/recommended</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/update-watch-progress/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Update watch progress</strong><code>/api/videos/:id/progress</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/like-a-video/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Like a video</strong><code>/api/videos/:id/like</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/dislike-a-video/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Dislike a video</strong><code>/api/videos/:id/dislike</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/find-similar-videos/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Find similar videos</strong><code>/api/videos/:id/similar</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/list-video-comments/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List video comments</strong><code>/api/videos/:id/comments</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/get-a-video/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a video</strong><code>/api/videos/:id</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/search-videos-by-semantic-similarity/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Search videos by semantic similarity</strong><code>/api/videos/search/vector</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/find-similar-videos-by-embedding/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Find similar videos by embedding</strong><code>/api/videos/:id/similar/vector</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/get-vector-recommendations/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get vector recommendations</strong><code>/api/videos/user/recommended/vector</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/videos/get-video-playback/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Get video playback</strong><code>/api/videos/:id/playback</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Public discovery excludes unready videos and videos with null or future published_at. Authenticated uploaders can preview their own ready videos through detail/playback routes. A role-restricted video is watchable by its uploader or a viewer with at least one unexpired allowed role. Existing signed URLs remain usable until expiry after rescheduling; Mux public URLs operate independently of backend visibility.</p><p>Video cards expose <code>uploader_id</code>, <code>audience_mode</code>, <code>allowed_roles</code> (role names), <code>show_locked_card</code>, and <code>can_watch</code>. Guests receive <code>can_watch: false</code>. Outside the audience, a card is omitted when <code>show_locked_card</code> is false. A visible locked card can show a thumbnail and has a null animated preview.</p><p>Video cards include <code>thumbnail_url</code> (custom upload), <code>mux_thumbnail_url</code>, <code>preview_url</code>, and <code>media_expires_at</code>. Signed media URLs expire after one hour; the expiry is Unix seconds, or null for public playback. Discovery and playback responses use <code>Cache-Control: private, no-store</code>. Vector results include only eligible indexed videos.</p></section>
+  </main>
+</body>
+</html>

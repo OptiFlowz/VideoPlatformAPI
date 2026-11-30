@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List your attempts | OptiFlowz API</title>
+  <meta name="description" content="Lists only the authenticated participant’s attempts for this quiz.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/quiz-attempts/list-your-attempts/">
+  <meta property="og:title" content="List your attempts | OptiFlowz API">
+  <meta property="og:description" content="Lists only the authenticated participant’s attempts for this quiz.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/quiz-attempts/list-your-attempts/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="quiz-attempts" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/quiz-attempts/">Quiz Attempts</a></nav>
+<h1>List your attempts</h1>
+<p class="page-intro">Lists only the authenticated participant’s attempts for this quiz.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/quizzes/:quizId/attempts</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>quizzes.participate</code>.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>page</code>: positive integer, default 1; <code>limit</code>: 1–100, default 20. <code>sortOrder</code>: desc (default) or asc. Unknown query fields are rejected. Optional status: in_progress|submitted|timed_out|cancelled. sortBy: started_at (default)|finished_at|attempt_no|status.</p></section>
+    <section class="detail-block"><h2>Visibility</h2><p>Each attempt includes its settings snapshot. Final earned_points, score_percentage and passed are null when show_final_score is false. Author results use separate routes and permissions.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "success": true,
+  "attempts": [
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "quiz_id": "22222222-2222-4222-8222-222222222222",
+      "attempt_no": 1,
+      "status": "submitted",
+      "started_at": "2026-10-30T10:00:00.000Z",
+      "expires_at": null,
+      "settings": {
+        "question_count": 1,
+        "questions_per_page": 1,
+        "time_limit_seconds": null,
+        "max_attempts": null,
+        "passing_score_percentage": 50,
+        "shuffle_questions": true,
+        "shuffle_options": true,
+        "certificate_template_id": null,
+        "min_answered_percentage": 0,
+        "min_correct_percentage": 0,
+        "correctness_visibility": "after_finish",
+        "correct_answers_visibility": "after_finish",
+        "explanation_visibility": "after_finish",
+        "explanation_incorrect_only": false,
+        "allow_answer_changes_after_check": false,
+        "allow_attempt_review": true,
+        "show_final_score": true,
+        "scoring_mode": "exact_match"
+      },
+      "finished_at": "2026-10-30T10:10:00.000Z",
+      "max_points": 1,
+      "earned_points": 1,
+      "score_percentage": 100,
+      "passed": true
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 1,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  },
+  "sorting": {
+    "sortBy": "started_at",
+    "sortOrder": "desc"
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/quiz-attempts/">All Quiz Attempts endpoints</a>
+  </main>
+</body>
+</html>

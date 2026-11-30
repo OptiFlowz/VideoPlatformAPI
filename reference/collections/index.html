@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections | OptiFlowz API</title>
+  <meta name="description" content="Public and private playlist collections, featured placement, artwork, and ordering.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/collections/">
+  <meta property="og:title" content="Collections | OptiFlowz API">
+  <meta property="og:description" content="Public and private playlist collections, featured placement, artwork, and ordering.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/collections/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="collections">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Collections</h1><p class="page-intro">Public and private playlist collections, featured placement, artwork, and ordering.</p><div class="index-head"><h2>Endpoints <span>9</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/collections/create-a-collection/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Create a collection</strong><code>/api/collections</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/list-collections/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List collections</strong><code>/api/collections</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/get-a-collection/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a collection</strong><code>/api/collections/:collectionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/update-a-collection/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a collection</strong><code>/api/collections/:collectionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/set-a-collection-thumbnail/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Set a collection thumbnail</strong><code>/api/collections/:collectionId/thumbnail</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/add-a-playlist-to-a-collection/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Add a playlist to a collection</strong><code>/api/collections/:collectionId/playlists</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/reorder-collection-playlists/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Reorder collection playlists</strong><code>/api/collections/:collectionId/playlists/reorder</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/remove-a-playlist-from-a-collection/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Remove a playlist from a collection</strong><code>/api/collections/:collectionId/playlists/:playlistId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/collections/delete-a-collection/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a collection</strong><code>/api/collections/:collectionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Collections group ordered playlists. Nested playlist video counts and fallback thumbnails respect the viewer’s video card visibility. Reads accept optional authentication and expose public collections plus the caller’s own private collections. Management permissions do not bypass read visibility. IDs are UUIDs. Unknown fields return 400; inaccessible resources return 404. Read responses use Cache-Control: private, no-store.</p></section>
+  </main>
+</body>
+</html>

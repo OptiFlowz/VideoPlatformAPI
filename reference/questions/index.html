@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question Bank | OptiFlowz API</title>
+  <meta name="description" content="Reusable questions, choice and matching answers, categories, and Moodle XML import/export.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/questions/">
+  <meta property="og:title" content="Question Bank | OptiFlowz API">
+  <meta property="og:description" content="Reusable questions, choice and matching answers, categories, and Moodle XML import/export.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/questions/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="questions">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a></nav><h1>Question Bank</h1><p class="page-intro">Reusable questions, choice and matching answers, categories, and Moodle XML import/export.</p><div class="index-head"><h2>Endpoints <span>7</span></h2><label>Method <select id="method"><option value="">All methods</option><option>POST</option><option>GET</option><option>PATCH</option><option>DELETE</option></select></label></div>
+<div class="operation-list">
+<a class="operation-row" href="/reference/questions/create-a-question/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Create a question</strong><code>/api/quizzes/questions</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/questions/list-questions/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>List questions</strong><code>/api/quizzes/questions</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/questions/get-a-question/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Get a question</strong><code>/api/quizzes/questions/:questionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/questions/update-a-question/" data-method="PATCH"><span class="verb patch">PATCH</span><span class="row-label"><strong>Update a question</strong><code>/api/quizzes/questions/:questionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/questions/delete-a-question/" data-method="DELETE"><span class="verb delete">DELETE</span><span class="row-label"><strong>Delete a question</strong><code>/api/quizzes/questions/:questionId</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/questions/import-questions/" data-method="POST"><span class="verb post">POST</span><span class="row-label"><strong>Import questions</strong><code>/api/quizzes/questions/import</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+<a class="operation-row" href="/reference/questions/export-questions/" data-method="GET"><span class="verb get">GET</span><span class="row-label"><strong>Export questions</strong><code>/api/quizzes/questions/export</code></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></a>
+</div>
+<section class="group-notes"><h2>Usage notes</h2><p>Questions and categories must share an owner, even when an administrator edits across owners. CRUD allows incomplete drafts; attempt creation validates selected questions. Question edits never rewrite existing attempt snapshots. Resource IDs are UUIDs; option_no and item_no are positive integers.</p></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get vector recommendations | OptiFlowz API</title>
+  <meta name="description" content="Ranks public ready videos from a profile of the user’s 10 most recent likes and 20 most recent watched videos. Likes receive twice the weight of watches.">
+  <link rel="canonical" href="https://api.optiflowz.com/reference/videos/get-vector-recommendations/">
+  <meta property="og:title" content="Get vector recommendations | OptiFlowz API">
+  <meta property="og:description" content="Ranks public ready videos from a profile of the user’s 10 most recent likes and 20 most recent watched videos. Likes receive twice the weight of watches.">
+  <meta property="og:url" content="https://api.optiflowz.com/reference/videos/get-vector-recommendations/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://api.optiflowz.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/outfit/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body data-group="videos" data-method="GET">
+  <main id="main-content" class="content" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">API Reference</a><a href="/reference/videos/">Videos</a></nav>
+<h1>Get vector recommendations</h1>
+<p class="page-intro">Ranks public ready videos from a profile of the user’s 10 most recent likes and 20 most recent watched videos. Likes receive twice the weight of watches.</p>
+<div class="signature"><span class="verb get">GET</span><code class="path">/api/videos/user/recommended/vector</code><span class="access-label">Permission</span><button type="button" class="copy-action" data-copy-route>Copy</button></div>
+<div class="operation-body">
+  <div class="request-details">
+    <section class="detail-block"><h2>Authentication</h2><p>Bearer JWT. Requires <code>videos.library.read</code>.</p></section>
+    <section class="detail-block"><h2>Query parameters</h2><p><code>page</code> and <code>limit</code> must be positive integers (defaults 1 and 20). Limit is capped at 100; an unsafe offset returns 400.</p></section>
+    <section class="detail-block"><h2>Behavior</h2><p>Excludes seed videos, liked/disliked videos, and videos watched beyond 30%. Returns an empty list when no usable indexed profile exists.</p></section>
+  </div>
+  <div class="response-details">
+    <section class="detail-block"><h2>Response</h2><pre>{
+  "videos": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "title": "Video title",
+      "thumbnail_url": null,
+      "mux_thumbnail_url": "https://image.mux.com/playback-id/thumbnail.webp?token=\u2026",
+      "preview_url": "https://image.mux.com/playback-id/animated.webp?token=\u2026",
+      "media_expires_at": 1789300800,
+      "duration_seconds": 420,
+      "view_count": 12,
+      "created_at": "2026-09-13T10:00:00.000Z",
+      "uploader_name": "Example User",
+      "people": [],
+      "personal_score": 0.82
+    }
+  ],
+  "pagination": {
+    "total": 1,
+    "page": 1,
+    "limit": 20,
+    "totalPages": 1
+  }
+}</pre></section>
+  </div>
+</div>
+<a class="group-return" href="/reference/videos/">All Videos endpoints</a>
+  </main>
+</body>
+</html>

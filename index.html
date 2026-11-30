@@ -2112,6 +2112,7 @@
           <a href="#auth" data-target="auth"><svg class="ui-icon nav-icon" aria-hidden="true"><use href="#icon-auth"></use></svg><span>Auth</span></a>
           <a href="#users" data-target="users"><svg class="ui-icon nav-icon" aria-hidden="true"><use href="#icon-people"></use></svg><span>Users</span></a>
           <a href="#roles" data-target="roles"><svg class="ui-icon nav-icon" aria-hidden="true"><use href="#icon-security"></use></svg><span>Roles</span></a>
+          <a href="#ai" data-target="ai"><svg class="ui-icon nav-icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>AI Tools</span></a>
           <a href="#videos" data-target="videos"><svg class="ui-icon nav-icon" aria-hidden="true"><use href="#icon-videos"></use></svg><span>Videos</span></a>
           <a href="#video-moderation" data-target="video-moderation"><svg class="ui-icon nav-icon" aria-hidden="true"><use href="#icon-video-moderation"></use></svg><span>Video Moderation</span></a>
           <a href="#people" data-target="people"><svg class="ui-icon nav-icon" aria-hidden="true"><use href="#icon-people"></use></svg><span>People</span></a>
@@ -2186,6 +2187,11 @@
             <span class="card-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-security"></use></svg></span>
             <h2>Roles</h2>
             <p>Manage role hierarchy and explicit permission grants.</p>
+          </a>
+          <a class="endpoint-card" href="#ai" data-target="ai">
+            <span class="card-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-search"></use></svg></span>
+            <h2>AI Tools</h2>
+            <p>Search videos, playlists, and speakers, retrieve transcript excerpts, or connect an MCP client.</p>
           </a>
           <a class="endpoint-card" href="#videos" data-target="videos">
             <span class="card-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-videos"></use></svg></span>
@@ -2328,7 +2334,8 @@
       <ul>
         <li>The local backend base URL is <code>http://localhost:4000</code>.</li>
         <li>JSON routes use the header <code>Content-Type: application/json</code>.</li>
-        <li>Protected routes use the header <code>Authorization: Bearer &lt;jwt-token&gt;</code>.</li>
+        <li>User-authenticated routes use the header <code>Authorization: Bearer &lt;jwt-token&gt;</code>.</li>
+        <li>AI tools use a separate service bearer token configured with <code>AI_TOOLS_BEARER_TOKEN</code>.</li>
         <li>Routes marked as Permission require the permission listed in their Access box. Own permissions also require resource ownership; any permissions allow access across owners. The Owner role bypasses permission gates, but personal notes remain restricted to their actual author.</li>
         <li>Optional routes accept requests without an Authorization header. A supplied token must be valid and belong to an active account; malformed, expired, or stale tokens return 401.</li>
         <li>Upload routes use <code>multipart/form-data</code>, usually the field <code>file</code>.</li>
@@ -2721,7 +2728,7 @@
       <article class="route" data-method="GET">
         <div class="route-head"><span class="method get">GET</span><code class="path">/api/roles</code><span class="auth permission">Permission</span></div>
         <p class="desc">Lists roles in hierarchy order, with permissions, member counts, and whether the caller may update or delete each role.</p>
-        <div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>roles.manage</code>.</p></div><div class="box"><h3>Query</h3><p>None; returns all roles.</p></div><div class="box"><h3>Response</h3><pre>{
+        <div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>roles.get</code>. The <code>can_update</code> and <code>can_delete</code> flags also require <code>roles.manage</code> and the applicable role hierarchy checks.</p></div><div class="box"><h3>Query</h3><p>Returns all roles.</p></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "roles": [
     {
@@ -2839,9 +2846,108 @@
       </article>
     </section>
 
+    <section class="section" id="ai" data-section>
+      <h2>AI Tools <span class="base">/api/ai</span></h2>
+      <p class="section-intro">Send <code>Authorization: Bearer &lt;AI_TOOLS_BEARER_TOKEN&gt;</code> from your service on every request. This credential grants access to the tools with guest content visibility. A missing or incorrect token returns 401. If the backend has no token configured, it returns 503.</p>
+
+      <article class="route" data-method="GET">
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/ai/videos/search</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Search indexed video titles, overviews, and transcripts by semantic relevance.</p>
+        <div class="grid">
+          <div class="box"><h3>Query</h3><p>Supply a nonempty <code>q</code> of up to 6000 UTF-8 bytes. Optional filters are <code>category</code>, <code>person</code>, and comma-separated <code>tags</code>. Sort by <code>relevance</code>, <code>date</code>, <code>views</code>, or <code>likes</code>. Page starts at 1 and limit defaults to 20, capped at 100.</p></div>
+          <div class="box"><h3>Response</h3><p><code>videos</code> and <code>pagination</code>. Cards use guest visibility rules and have <code>can_watch: false</code>.</p></div>
+          <div class="box"><h3>Errors</h3><p>400 for an invalid query, 503 if semantic search is unconfigured, or 502 if embedding fails.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="GET">
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/ai/videos/:id</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Fetch published video details without recording a view.</p>
+        <div class="grid">
+          <div class="box"><h3>Path</h3><p>Use the video UUID. The video must be ready, public, published, and available to the <code>everyone</code> audience. An inaccessible video returns 404.</p></div>
+          <div class="box"><h3>Response</h3><p>The video object includes people, chapters, and <code>view: { "counted": false }</code>.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="POST">
+        <div class="route-head"><span class="method post">POST</span><code class="path">/api/ai/videos/chat</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Retrieve source excerpts for a question about one to five videos.</p>
+        <div class="grid">
+          <div class="box"><h3>JSON body</h3><pre>{
+  "video_ids": ["11111111-1111-4111-8111-111111111111"],
+  "question": "How does playback work?",
+  "mode": "semantic",
+  "section": "whole",
+  "language": "en",
+  "document_type": "transcript_chunk"
+}</pre></div>
+          <div class="box"><h3>Parameters</h3><p>Provide 1–5 video UUIDs and a nonempty question up to 6000 UTF-8 bytes. Mode defaults to <code>semantic</code>. Use <code>summary</code> for chronological sampling. Section accepts <code>whole</code> (default), <code>first_half</code>, or <code>second_half</code>. Language and document type (<code>transcript_chunk</code> or <code>overview</code>) are optional. Unknown fields return 400.</p></div>
+          <div class="box"><h3>Response</h3><p><code>sources</code> contains up to four indexed excerpts per eligible video, in requested video order. Each includes <code>segment_id</code>, <code>video_id</code>, <code>video_title</code>, <code>language</code>, <code>document_type</code>, <code>metadata</code>, <code>text</code>, <code>start_seconds</code>, and <code>end_seconds</code>. Videos outside the public audience or without matching sources contribute no excerpts.</p></div>
+          <div class="box"><h3>Errors</h3><p>Semantic mode returns 503 if embeddings are unconfigured and 502 if embedding the question fails.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="GET">
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/ai/playlists/search</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Find public playlists by text or tags.</p>
+        <div class="grid">
+          <div class="box"><h3>Query</h3><p>Optional <code>q</code>, comma-separated <code>tags</code>, and <code>sort</code> (relevance, date, views, videos). Page defaults to 1 and limit to 20, capped at 100.</p></div>
+          <div class="box"><h3>Response</h3><p><code>playlists</code> and <code>pagination</code>. Video counts reflect guest card visibility.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="GET">
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/ai/playlists/:id</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Fetch a public playlist without recording a playlist view.</p>
+        <div class="grid">
+          <div class="box"><h3>Path</h3><p>Playlist UUID. A missing or private playlist returns 404.</p></div>
+          <div class="box"><h3>Response</h3><p><code>success</code>, <code>playlist</code>, and <code>view: { "counted": false }</code>.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="GET">
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/ai/playlists/:id/videos</code><span class="auth auth">Service token</span></div>
+        <p class="desc">List discoverable video cards in a public playlist.</p>
+        <div class="grid">
+          <div class="box"><h3>Query</h3><p>Use <code>sortBy</code> (position, created_at, view_count) and <code>sortOrder</code> (asc, desc). Defaults to ascending playlist position. Page starts at 1 and limit defaults to 12 (1–100).</p></div>
+          <div class="box"><h3>Response</h3><p><code>success</code>, <code>videos</code>, <code>pagination</code>, and <code>sorting</code>. A private or missing playlist yields an empty list.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="GET">
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/ai/people/search</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Search speakers by name or text.</p>
+        <div class="grid">
+          <div class="box"><h3>Query</h3><p>Supply a nonempty <code>q</code>. Page defaults to 1 and limit defaults to 20 (1–50).</p></div>
+          <div class="box"><h3>Response</h3><p><code>success</code>, <code>people</code>, and <code>pagination</code>. Each person includes <code>total_video_count</code> for discoverable published videos.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="GET">
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/ai/people/:personId</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Fetch a speaker profile.</p>
+        <div class="grid">
+          <div class="box"><h3>Path</h3><p>Speaker UUID. Returns 400 for an invalid UUID or 404 for an unknown speaker.</p></div>
+          <div class="box"><h3>Response</h3><p><code>success</code> and <code>person</code> with <code>id</code>, <code>name</code>, <code>description</code>, and <code>image_url</code>.</p></div>
+        </div>
+      </article>
+
+      <article class="route" data-method="POST">
+        <div class="route-head"><span class="method post">POST</span><code class="path">/api/ai/mcp</code><span class="auth auth">Service token</span></div>
+        <p class="desc">Call the eight AI tools through stateless MCP over Streamable HTTP.</p>
+        <div class="grid">
+          <div class="box"><h3>Request</h3><p>Send a JSON-RPC request with <code>Content-Type: application/json</code> and <code>Accept: application/json, text/event-stream</code>. Use <code>tools/list</code> to discover input schemas, then <code>tools/call</code> to invoke a tool.</p></div>
+          <div class="box"><h3>Tools</h3><p><code>search_videos</code>, <code>get_video</code>, <code>get_video_chat_sources</code>, <code>search_playlists</code>, <code>get_playlist</code>, <code>get_playlist_videos</code>, <code>search_people</code>, and <code>get_person</code>.</p></div>
+          <div class="box"><h3>Progress</h3><p>Supply both <code>session_id</code> and <code>site_domain</code> as query parameters and an optional <code>step</code> tool argument for progress updates when the integration is configured.</p></div>
+          <div class="box"><h3>Response</h3><p>Successful tool calls include the REST result in <code>structuredContent</code> and as JSON text in <code>content</code>. A disallowed Origin returns 403. Unsupported methods return 405 with <code>Allow: POST</code>.</p></div>
+        </div>
+      </article>
+    </section>
+
     <section class="section" id="videos" data-section>
       <h2>Videos <span class="base">/api/videos</span></h2>
-      <p class="section-intro">Public discovery excludes unready videos and videos with null or future published_at. Authenticated uploaders can preview their own ready videos through detail/playback routes. Video cards include uploader_id. Existing signed URLs remain usable until expiry after rescheduling; Mux public URLs operate independently of backend visibility.</p>
+      <p class="section-intro">Public discovery excludes unready videos and videos with null or future published_at. Authenticated uploaders can preview their own ready videos through detail/playback routes. A role-restricted video is watchable by its uploader or a viewer with at least one unexpired allowed role. Existing signed URLs remain usable until expiry after rescheduling; Mux public URLs operate independently of backend visibility.</p>
+      <p class="section-intro">Video cards expose <code>uploader_id</code>, <code>audience_mode</code>, <code>allowed_roles</code> (role names), <code>show_locked_card</code>, and <code>can_watch</code>. Guests receive <code>can_watch: false</code>. Outside the audience, a card is omitted when <code>show_locked_card</code> is false. A visible locked card can show a thumbnail and has a null animated preview.</p>
       <p class="section-intro">Video cards include <code>thumbnail_url</code> (custom upload), <code>mux_thumbnail_url</code>, <code>preview_url</code>, and <code>media_expires_at</code>. Signed media URLs expire after one hour; the expiry is Unix seconds, or null for public playback. Discovery and playback responses use <code>Cache-Control: private, no-store</code>. Vector results include only eligible indexed videos.</p>
 
       <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/upload/initiate</code><span class="auth permission">Permission</span></div><p class="desc">Creates the video database record and a Mux direct upload URL.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.create</code>.</p></div><div class="box"><h3>Body</h3><pre>{
@@ -2858,7 +2964,7 @@
   }
 }</pre></div></div></article>
 
-      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/heartbeat</code><span class="auth optional">Optional</span></div><p class="desc">Records playback heartbeat and client information.</p><div class="grid"><div class="box"><h3>Body</h3><pre>{ "view_id": "uuid", "seq": 1, "is_playing": true }</pre></div><div class="box"><h3>Headers</h3><p>Uses the IP, user-agent, origin, and referer from the request.</p></div><div class="box"><h3>Response</h3><pre>{
+      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/heartbeat</code><span class="auth optional">Optional</span></div><p class="desc">Records playback heartbeat and client information for a view whose video is still accessible to the viewer.</p><div class="grid"><div class="box"><h3>Body</h3><pre>{ "view_id": "uuid", "seq": 1, "is_playing": true }</pre></div><div class="box"><h3>Headers</h3><p>Uses the IP, user-agent, origin, and referer from the request.</p></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "message": "OK"
 }</pre></div></div></article>
@@ -2883,24 +2989,24 @@
 
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/user/recommended</code><span class="auth permission">Permission</span></div><p class="desc">Personalized recommendations based on watch history, categories, and tags.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.library.read</code>.</p></div><div class="box"><h3>Query</h3><p><code>limit</code>, <code>page</code></p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><p>Recommended video list.</p></div></div></article>
 
-      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/progress</code><span class="auth permission">Permission</span></div><p class="desc">Updates the user's progress for a specific video.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.progress.update</code>.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Body</h3><pre>{ "progressSeconds": 120 }</pre></div><div class="box"><h3>Response</h3><pre>{
+      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/progress</code><span class="auth permission">Permission</span></div><p class="desc">Updates progress for a video the caller can watch.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.progress.update</code>.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Body</h3><pre>{ "progressSeconds": 120 }</pre></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "message": "Progress updated"
 }</pre></div></div></article>
 
-      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/like</code><span class="auth permission">Permission</span></div><p class="desc">Toggles the like reaction. Repeating the same reaction removes it; the opposite reaction switches it.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.react</code>.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><pre>{
+      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/like</code><span class="auth permission">Permission</span></div><p class="desc">Toggles the like reaction on a video the caller can watch. Repeating the same reaction removes it; the opposite reaction switches it.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.react</code>.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "status": 1
 }</pre><p>status is 1 for like, -1 for dislike, or 0 after removing a reaction.</p></div></div></article>
 
-      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/dislike</code><span class="auth permission">Permission</span></div><p class="desc">Toggles the dislike reaction. Repeating the same reaction removes it; the opposite reaction switches it.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.react</code>.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><pre>{
+      <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/dislike</code><span class="auth permission">Permission</span></div><p class="desc">Toggles the dislike reaction on a video the caller can watch. Repeating the same reaction removes it; the opposite reaction switches it.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>videos.react</code>.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "status": -1
 }</pre><p>status is 1 for like, -1 for dislike, or 0 after removing a reaction.</p></div></div></article>
 
-      <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id/similar</code><span class="auth optional">Optional</span></div><p class="desc">Returns similar videos by categories and tags.</p><div class="grid"><div class="box"><h3>Visibility</h3><p>The source must be ready and published/public or uploaded by the caller. The current unfinished recording of a live/disconnected stream also qualifies under the stream’s visibility. Returned candidates are public, ready, and published. Inaccessible sources return an empty list.</p></div><div class="box"><h3>Access</h3><p>Optional Bearer access JWT. Guests can access eligible public videos; a token enables personalization and uploader previews. Invalid supplied tokens return 401. Visibility and publication rules still apply.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Query</h3><p><code>limit</code>, <code>page</code></p></div><div class="box"><h3>Response</h3><p>Similar video list.</p></div></div></article>
+      <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id/similar</code><span class="auth auth">Auth</span></div><p class="desc">Returns similar videos by categories and tags.</p><div class="grid"><div class="box"><h3>Visibility</h3><p>The source must be ready and published/public or uploaded by the caller. The current unfinished recording of a live/disconnected stream also qualifies under the stream’s visibility. Both the source and candidates must be discoverable by the caller under the video card audience rules. Returned candidates are public, ready, and published. Inaccessible sources return an empty list.</p></div><div class="box"><h3>Access</h3><p>Bearer access JWT required. A missing or invalid token returns 401.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Query</h3><p><code>limit</code>, <code>page</code></p></div><div class="box"><h3>Response</h3><p>Similar video list.</p></div></div></article>
 
-      <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id/comments</code><span class="auth optional">Optional</span></div><p class="desc">Returns video comments with pagination and sorting.</p><div class="grid"><div class="box"><h3>Visibility</h3><p>Published/public videos and the uploader’s ready previews are accessible. Comments also support the active unfinished recording of a live/disconnected public or unlisted stream, or a private stream owned by the caller.</p></div><div class="box"><h3>Access</h3><p>Optional Bearer access JWT. Guests can access eligible public videos; a token enables personalization and uploader previews. Invalid supplied tokens return 401. Visibility and publication rules still apply.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Query</h3><p><code>page</code>, <code>limit</code>, <code>sort=new|top</code></p></div><div class="box"><h3>Response</h3><pre>{
+      <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id/comments</code><span class="auth auth">Auth</span></div><p class="desc">Returns video comments with pagination and sorting.</p><div class="grid"><div class="box"><h3>Visibility</h3><p>Published/public videos and the uploader’s ready previews are accessible. The caller must also belong to the video audience. Comments support the active unfinished recording of a live/disconnected public or unlisted stream, or a private stream owned by the caller.</p></div><div class="box"><h3>Access</h3><p>Bearer access JWT required. A missing or invalid token returns 401.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Query</h3><p><code>page</code>, <code>limit</code>, <code>sort=new|top</code></p></div><div class="box"><h3>Response</h3><pre>{
   "comments": [],
   "page": 1,
   "limit": 20,
@@ -2908,7 +3014,7 @@
   "total_pages": 0
 }</pre></div></div></article>
 
-      <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id</code><span class="auth optional">Optional</span></div><p class="desc">Returns a ready, published public video or the uploader’s own ready private/draft/scheduled video, and records a view.</p><div class="grid"><div class="box"><h3>Access</h3><p>Optional Bearer access JWT. Guests can access eligible public videos; a token enables personalization and uploader previews. Invalid supplied tokens return 401. Visibility and publication rules still apply.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Effect</h3><p>Returns progress_seconds, percentage_watched, user_reaction, and view tracking data. Includes at most five public playlists, ordered by featured status then views; counts exclude unpublished videos. Playlist thumbnail responses may include media_expires_at.</p></div><div class="box"><h3>Response</h3><p>The video is returned directly. Fetch stream credentials separately with POST /api/videos/:id/playback. Signed image URLs expire after one hour; media_expires_at is Unix seconds (null for public playback).</p><pre>{
+      <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id</code><span class="auth auth">Auth</span></div><p class="desc">Returns details and records a view for an accessible video. An audience restriction returns 404 even when a locked card is visible.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer access JWT required. A missing or invalid token returns 401.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - video ID</p></div><div class="box"><h3>Effect</h3><p>Returns progress_seconds, percentage_watched, user_reaction, and view tracking data. Includes at most five public playlists, ordered by featured status then views; counts exclude unpublished videos. Playlist thumbnail responses may include media_expires_at.</p></div><div class="box"><h3>Response</h3><p>The video is returned directly. Fetch stream credentials separately with POST /api/videos/:id/playback. Signed image URLs expire after one hour; media_expires_at is Unix seconds (null for public playback).</p><pre>{
   "id": "11111111-1111-4111-8111-111111111111",
   "title": "Video title",
   "thumbnail_url": null,
@@ -2935,6 +3041,9 @@
   "like_count": 4,
   "dislike_count": 0,
   "visibility": "public",
+  "audience_mode": "everyone",
+  "allowed_role_ids": [],
+  "show_locked_card": true,
   "chapters": [
     {
       "title": "Introduction",
@@ -2962,7 +3071,11 @@
       "title": "Video title",
       "thumbnail_url": null,
       "mux_thumbnail_url": "https://image.mux.com/playback-id/thumbnail.webp?token=\u2026",
-      "preview_url": "https://image.mux.com/playback-id/animated.webp?token=\u2026",
+      "preview_url": null,
+      "audience_mode": "selected_roles",
+      "allowed_roles": ["Editor"],
+      "show_locked_card": true,
+      "can_watch": false,
       "media_expires_at": 1789300800,
       "duration_seconds": 420,
       "view_count": 12,
@@ -2982,9 +3095,9 @@
       </article>
 
       <article class="route" data-method="GET">
-        <div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id/similar/vector</code><span class="auth optional">Optional</span></div>
+        <div class="route-head"><span class="method get">GET</span><code class="path">/api/videos/:id/similar/vector</code><span class="auth auth">Auth</span></div>
         <p class="desc">Ranks other public ready videos using the source video’s indexed overview or transcript embeddings.</p>
-        <div class="grid"><div class="box"><h3>Visibility</h3><p>The source must be ready and published/public or uploaded by the caller. The current unfinished recording of a live/disconnected stream also qualifies under the stream’s visibility. Returned candidates are public, ready, and published. Inaccessible sources return 404.</p></div><div class="box"><h3>Access</h3><p>Optional Bearer access JWT. Guests can access eligible public videos; a token enables personalization and uploader previews. Invalid supplied tokens return 401. Visibility and publication rules still apply.</p></div><div class="box"><h3>Path</h3><p><code>id</code>: video UUID. A private source is available only to its uploader.</p></div><div class="box"><h3>Query</h3><p><code>page</code> and <code>limit</code> must be positive integers (defaults 1 and 20). Limit is capped at 100; an unsafe offset returns 400.</p></div><div class="box"><h3>Behavior</h3><p>404 for an unavailable source; an unindexed source returns an empty list. Results exclude the source video.</p></div><div class="box"><h3>Response</h3><pre>{
+        <div class="grid"><div class="box"><h3>Visibility</h3><p>The source must be ready and published/public or uploaded by the caller. The current unfinished recording of a live/disconnected stream also qualifies under the stream’s visibility. Both the source and candidates must be discoverable by the caller under the video card audience rules. Returned candidates are public, ready, and published. Inaccessible sources return 404.</p></div><div class="box"><h3>Access</h3><p>Bearer access JWT required. A missing or invalid token returns 401.</p></div><div class="box"><h3>Path</h3><p><code>id</code>: video UUID. A private source is available only to its uploader.</p></div><div class="box"><h3>Query</h3><p><code>page</code> and <code>limit</code> must be positive integers (defaults 1 and 20). Limit is capped at 100; an unsafe offset returns 400.</p></div><div class="box"><h3>Behavior</h3><p>404 for an unavailable source; an unindexed source returns an empty list. Results exclude the source video.</p></div><div class="box"><h3>Response</h3><pre>{
   "videos": [
     {
       "id": "11111111-1111-4111-8111-111111111111",
@@ -3040,9 +3153,9 @@
       </article>
 
       <article class="route" data-method="POST">
-        <div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/playback</code><span class="auth optional">Optional</span></div>
+        <div class="route-head"><span class="method post">POST</span><code class="path">/api/videos/:id/playback</code><span class="auth auth">Auth</span></div>
         <p class="desc">Prepares a stream URL and, for signed playback, playback, thumbnail, and storyboard tokens.</p>
-        <div class="grid"><div class="box"><h3>Access</h3><p>Optional Bearer access JWT. Guests can access eligible public videos; a token enables personalization and uploader previews. Invalid supplied tokens return 401. Visibility and publication rules still apply.</p></div><div class="box"><h3>Path</h3><p><code>id</code>: video UUID. No body. Viewers require a ready public video whose published_at is at or before now; the uploader may preview their own ready private, draft, or scheduled video. Visibility and playback policy are separate settings.</p></div><div class="box"><h3>Response</h3><pre>{
+        <div class="grid"><div class="box"><h3>Access</h3><p>Bearer access JWT required. A missing or invalid token returns 401.</p></div><div class="box"><h3>Path</h3><p><code>id</code>: video UUID. No body. Viewers require a ready public video whose published_at is at or before now; the uploader may preview their own ready private, draft, or scheduled video. A viewer outside the selected roles receives 404, even if the video has a visible locked card.</p></div><div class="box"><h3>Response</h3><pre>{
   "video_id": "11111111-1111-4111-8111-111111111111",
   "mux_playback_id": "playback-id",
   "playback_policy": "signed",
@@ -3070,7 +3183,7 @@ Subtitle text...</pre></div></div></article>
       <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/video-moderation/subtitle/autogenerate/:videoId</code><span class="auth permission">Permission</span></div><p class="desc">Automatically translates/generates a subtitle and attaches it to Mux.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. <code>videos.update_own</code> for a resource you own, or <code>videos.update_any</code> for any resource.</p></div><div class="box"><h3>Query</h3><p><code>lang</code>, <code>name</code></p></div><div class="box"><h3>Integration</h3><p>n8n webhook and Mux text tracks.</p></div><div class="box"><h3>Response</h3><p>Subtitle creation result.</p></div></div></article>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/video-moderation/subtitle/autogenerate/:videoId</code><span class="auth permission">Permission</span></div><p class="desc">Returns a preview of the auto-generated subtitle without replacing the existing one.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. <code>videos.update_own</code> for a resource you own, or <code>videos.update_any</code> for any resource.</p></div><div class="box"><h3>Query</h3><p><code>lang</code>, <code>name</code></p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><p>VTT preview or JSON result.</p></div></div></article>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/video-moderation/details/autogenerate/:videoId</code><span class="auth permission">Permission</span></div><p class="desc">Generates a suggested set of video details from the transcript/subtitle.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. <code>videos.update_own</code> for a resource you own, or <code>videos.update_any</code> for any resource.</p></div><div class="box"><h3>Query</h3><p><code>type</code></p></div><div class="box"><h3>Integration</h3><p>n8n webhook for detail generation.</p></div><div class="box"><h3>Response</h3><p>Suggested title/description/tags.</p></div></div></article>
-      <article class="route" data-method="PATCH"><div class="route-head"><span class="method patch">PATCH</span><code class="path">/api/video-moderation/video-details/:videoId</code><span class="auth permission">Permission</span></div><p class="desc">Partially updates video metadata, thumbnail time, chapters, and people associations.</p><div class="grid"><div class="box"><h3>Publishing</h3><p>published_at accepts an ISO timestamp with Z or an explicit timezone offset, or null. A public ready video is available when published_at is at or before now. Null cancels publication; future timestamps schedule it. visibility: private clears the timestamp and cannot be paired with a non-null publication date. visibility: public alone preserves an existing timestamp or sets now if absent. Updating published_at alone does not change visibility.</p></div><div class="box"><h3>Access</h3><p>Bearer JWT. <code>videos.update_own</code> for a resource you own, or <code>videos.update_any</code> for any resource.</p></div><div class="box"><h3>Body</h3><pre>{
+      <article class="route" data-method="PATCH"><div class="route-head"><span class="method patch">PATCH</span><code class="path">/api/video-moderation/video-details/:videoId</code><span class="auth permission">Permission</span></div><p class="desc">Partially updates video metadata, audience, thumbnail time, chapters, and people associations.</p><div class="grid"><div class="box"><h3>Audience</h3><p>Set <code>audience_mode</code> to <code>selected_roles</code> with one or more existing role IDs as positive bigint strings. This replaces the allowed roles and requires signed playback (409 otherwise). Set the mode to <code>everyone</code> to clear restrictions, omitting <code>allowed_role_ids</code> or sending an empty array. Sending role IDs without a mode returns 400. The independent boolean <code>show_locked_card</code> defaults to true and controls discovery outside the audience.</p></div><div class="box"><h3>Publishing</h3><p>published_at accepts an ISO timestamp with Z or an explicit timezone offset, or null. A public ready video is available when published_at is at or before now. Null cancels publication; future timestamps schedule it. visibility: private clears the timestamp and cannot be paired with a non-null publication date. visibility: public alone preserves an existing timestamp or sets now if absent. Updating published_at alone does not change visibility.</p></div><div class="box"><h3>Access</h3><p>Bearer JWT. <code>videos.update_own</code> for a resource you own, or <code>videos.update_any</code> for any resource.</p></div><div class="box"><h3>Body</h3><pre>{
   "title": "Title",
   "description": "Description",
   "time": 12.5,
@@ -3085,6 +3198,9 @@ Subtitle text...</pre></div></div></article>
   ],
   "visibility": "public",
   "published_at": "2026-10-01T18:00:00+02:00",
+  "audience_mode": "selected_roles",
+  "allowed_role_ids": ["4"],
+  "show_locked_card": true,
   "chairs": [
     {
       "person_id": "11111111-1111-4111-8111-111111111111"
@@ -3138,12 +3254,13 @@ Subtitle text...</pre></div></div></article>
   "playback_policy": "signed",
   "mux_playback_id": "new-playback-id",
   "changed": true
-}</pre></div><div class="box"><h3>Errors</h3><p>409 if no Mux asset exists. 502 on Mux failure; <code>PLAYBACK_CLEANUP_PENDING</code> means the policy was saved but the old ID could not be deleted. Retry the same request to finish cleanup.</p></div></div>
+}</pre></div><div class="box"><h3>Errors</h3><p>409 if no Mux asset exists or public playback is requested while the audience is restricted to selected roles. 502 on Mux failure; <code>PLAYBACK_CLEANUP_PENDING</code> means the policy was saved but the old ID could not be deleted. Retry the same request to finish cleanup.</p></div></div>
       </article>
     </section>
 
     <section class="section" id="people" data-section>
       <h2>People <span class="base">/api/people</span></h2>
+      <p class="section-intro">Speaker list and search responses use <code>Cache-Control: private, no-store</code>. Video counts include only published, ready public videos whose cards the viewer can discover.</p>
       <p class="section-intro">Public video counts include only ready, public videos whose published_at has been reached; drafts and scheduled videos are excluded.</p>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/people/search</code><span class="auth optional">Optional</span></div><p class="desc">Searches people/speakers.</p><div class="grid"><div class="box"><h3>Query</h3><p><code>q</code>, <code>limit</code>, <code>page</code></p></div><div class="box"><h3>Response</h3><p>Results and pagination.</p></div><div class="box"><h3>Note</h3><p>Uses full-text search and related video counts.</p></div></div></article>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/people</code><span class="auth optional">Optional</span></div><p class="desc">Returns all people with pagination and sorting.</p><div class="grid"><div class="box"><h3>Query</h3><p><code>limit</code>, <code>page</code>, <code>sortBy=name|total_video_count</code>, <code>sortOrder=asc|desc</code></p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><p>People list and pagination/sorting metadata.</p></div></div></article>
@@ -3156,6 +3273,7 @@ Subtitle text...</pre></div></div></article>
 
     <section class="section" id="playlists" data-section>
       <h2>Playlists <span class="base">/api/playlists</span></h2>
+      <p class="section-intro">Video lists, counts, and generated playlist thumbnails respect the viewer’s video card visibility, including the locked-card setting.</p>
       <p class="section-intro">Playlist cards/details include thumbnail_url and media_expires_at. Custom playlist artwork takes priority; otherwise the first accessible ready video supplies its custom or generated thumbnail. Signed fallback images have an expiry in Unix seconds; custom/public images use null. Public video lists and counts exclude unpublished videos.</p>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/playlists/search</code><span class="auth optional">Optional</span></div><p class="desc">Searches playlists by tags, sorting, and pagination.</p><div class="grid"><div class="box"><h3>Query</h3><p><code>q</code>, <code>tags</code>, <code>sort</code>, <code>limit</code>, <code>page</code></p></div><div class="box"><h3>Sort</h3><p><code>relevance</code>, <code>date</code>, <code>views</code>, <code>videos</code></p></div><div class="box"><h3>Response</h3><p>Playlists and pagination metadata.</p></div></div></article>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/playlists/featured</code><span class="auth optional">Optional</span></div><p class="desc">Returns featured playlists for the home page.</p><div class="grid"><div class="box"><h3>Query</h3><p>None.</p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><p>Featured playlist list.</p></div></div></article>
@@ -3188,6 +3306,7 @@ Subtitle text...</pre></div></div></article>
 
     <section class="section" id="comments" data-section>
       <h2>Comments <span class="base">/api/comments</span></h2>
+      <p class="section-intro">Reads, replies, reactions, edits, and ordinary deletes require access to the underlying video audience, including active recordings. A moderator can remove a comment even after losing viewing access.</p>
       <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/comments/post</code><span class="auth permission">Permission</span></div><p class="desc">Adds a comment or reply to a video.</p><div class="grid"><div class="box"><h3>Visibility</h3><p>Checks video access before creating a comment. Supports published/public videos, uploader previews, and the current unfinished recording of a live/disconnected stream using its visibility. Inaccessible videos return 404.</p></div><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>comments.create</code>.</p></div><div class="box"><h3>Body</h3><pre>{ "video_id": "uuid", "parent_id": null, "content": "Comment" }</pre></div><div class="box"><h3>Validation</h3><p>Content is required and passes through text moderation.</p></div><div class="box"><h3>Response</h3><p>Created comment.</p></div></div></article>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/comments/:id/replies</code><span class="auth optional">Optional</span></div><p class="desc">Returns replies to a comment.</p><div class="grid"><div class="box"><h3>Visibility</h3><p>Replies require access to the parent video, including the current unfinished live recording under the stream’s visibility. Missing/inaccessible videos return 404.</p></div><div class="box"><h3>Query</h3><p><code>page</code>, <code>limit</code>, <code>sort=new|top</code></p></div><div class="box"><h3>Path</h3><p><code>id</code> - parent comment ID.</p></div><div class="box"><h3>Response</h3><p>Replies and pagination.</p></div></div></article>
       <article class="route" data-method="POST"><div class="route-head"><span class="method post">POST</span><code class="path">/api/comments/:id/like</code><span class="auth permission">Permission</span></div><p class="desc">Likes a comment or changes the reaction.</p><div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>comments.react</code>.</p></div><div class="box"><h3>Path</h3><p><code>id</code> - comment ID.</p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><p>Reaction state and counts.</p></div></div></article>
@@ -3198,6 +3317,7 @@ Subtitle text...</pre></div></div></article>
 
     <section class="section" id="channels" data-section>
       <h2>Channels <span class="base">/api/channels</span></h2>
+      <p class="section-intro">Channel video lists and playlist video counts reflect the viewer’s video card visibility.</p>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/channels/:id</code><span class="auth optional">Optional</span></div><p class="desc">Returns channel/user details.</p><div class="grid"><div class="box"><h3>Path</h3><p><code>id</code> - user/channel ID.</p></div><div class="box"><h3>Body</h3><p>None.</p></div><div class="box"><h3>Response</h3><p>Channel data.</p></div></div></article>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/channels/:id/videos</code><span class="auth optional">Optional</span></div><p class="desc">Returns videos from one channel.</p><div class="grid"><div class="box"><h3>Query</h3><p><code>page</code>, <code>limit</code>, <code>sort</code>, <code>order</code></p></div><div class="box"><h3>Path</h3><p><code>id</code></p></div><div class="box"><h3>Response</h3><p>Videos and pagination.</p></div></div></article>
       <article class="route" data-method="GET"><div class="route-head"><span class="method get">GET</span><code class="path">/api/channels/:id/playlists</code><span class="auth optional">Optional</span></div><p class="desc">Returns playlists from one channel.</p><div class="grid"><div class="box"><h3>Query</h3><p><code>page</code>, <code>limit</code>, <code>sort</code>, <code>order</code></p></div><div class="box"><h3>Path</h3><p><code>id</code></p></div><div class="box"><h3>Response</h3><p>Playlists and pagination.</p></div></div></article>
@@ -3380,7 +3500,7 @@ Subtitle text...</pre></div></div></article>
 
       <article class="route" data-method="GET">
         <div class="route-head"><span class="method get">GET</span><code class="path">/api/analytics/platform/top-viewed-videos</code><span class="auth permission">Permission</span></div>
-        <p class="desc">Returns up to three public ready videos ordered by views in the selected period.</p>
+        <p class="desc">Returns up to three discoverable, published public videos ordered by views in the selected period. Locked cards can appear if enabled.</p>
         <div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>analytics.platform.read</code>.</p></div><div class="box"><h3>Query</h3><p><code>fromDate</code>, <code>toDate</code> (optional dates); fromDate must be before or equal to toDate.</p></div><div class="box"><h3>Scope</h3><p>Platform-wide. Caller identity comes from the JWT; no userId is required in the request.</p></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "topViewedVideos": [
@@ -3405,7 +3525,7 @@ Subtitle text...</pre></div></div></article>
 
       <article class="route" data-method="GET">
         <div class="route-head"><span class="method get">GET</span><code class="path">/api/analytics/platform/top-viewed-playlists</code><span class="auth permission">Permission</span></div>
-        <p class="desc">Returns up to three public playlists ordered by views in the selected period.</p>
+        <p class="desc">Returns up to three public playlists ordered by views in the selected period. Video counts and fallback thumbnails reflect the caller’s video card visibility.</p>
         <div class="grid"><div class="box"><h3>Access</h3><p>Bearer JWT. Requires <code>analytics.platform.read</code>.</p></div><div class="box"><h3>Query</h3><p><code>fromDate</code>, <code>toDate</code> (optional dates); fromDate must be before or equal to toDate.</p></div><div class="box"><h3>Scope</h3><p>Platform-wide. Caller identity comes from the JWT; no userId is required in the request.</p></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "topViewedPlaylists": [
@@ -3607,7 +3727,7 @@ Subtitle text...</pre></div></div></article>
 
     <section class="section" id="posts" data-section>
       <h2>Posts <span class="base">/api/posts</span></h2>
-      <p class="section-intro">Create metadata first, then append blocks. All mutations require authentication and their listed permissions. Public reads allow optional authentication; private post access requires the author or posts.update_any. Posts expose author_full_name, author_image_url, like_count, dislike_count, and user_reaction (1, -1, or 0). Video blocks include authorized video_card data; post access never grants access to another user’s private video.</p>
+      <p class="section-intro">Create metadata first, then append blocks. All mutations require authentication and their listed permissions. Public reads allow optional authentication; private post access requires the author or posts.update_any. Post details, personal and channel lists, and recommendations use <code>Cache-Control: private, no-store</code>. Posts expose author_full_name, author_image_url, like_count, dislike_count, and user_reaction (1, -1, or 0). Video blocks include authorized video_card data; post access never grants access to another user’s private video.</p>
       <article class="route" data-method="POST">
         <div class="route-head"><span class="method post">POST</span><code class="path">/api/posts</code><span class="auth permission">Permission</span></div>
         <p class="desc">Creates post metadata; append content through the block endpoint.</p>
@@ -3726,7 +3846,7 @@ Subtitle text...</pre></div></div></article>
     "author_full_name": "Example User",
     "author_image_url": null
   }
-}</pre></div><div class="box"><h3>Blocks</h3><p>Video blocks include video_card, or null for unavailable videos. Reads include participation counts and the viewer’s selection; questioner is_correct values are visible before answering. Respondent identities are never returned.</p></div></div>
+}</pre></div><div class="box"><h3>Blocks</h3><p>Video blocks hidden by the audience setting are omitted entirely. Other unavailable videos retain their block with <code>video_card: null</code>. Reads include participation counts and the viewer’s selection; questioner is_correct values are visible before answering. Respondent identities are never returned.</p></div></div>
       </article>
 
       <article class="route" data-method="PATCH">
@@ -4144,6 +4264,7 @@ Subtitle text...</pre></div></div></article>
 
     <section class="section" id="live-streams" data-section>
       <h2>Live Streams <span class="base">/api/live-streams</span></h2>
+      <p class="section-intro">Stream details omit an inaccessible current recording (<code>video_id</code> and <code>current_recording</code> are null). Recording cards follow the video card audience rules.</p>
       <p class="section-intro">All path IDs are UUIDs. Livestream details and playback require a Bearer token, including public/unlisted streams; private streams require the actual owner. Management permissions do not override viewing visibility. Public cards show only public content. visibility and playback_policy are independent. Creation returns 201; other successes return 200, with success: true. List, cards, update, streaming-details, playback, and details responses use Cache-Control: private, no-store.</p>
       <article class="route" data-method="POST">
         <div class="route-head"><span class="method post">POST</span><code class="path">/api/live-streams</code><span class="auth permission">Permission</span></div>
@@ -4294,7 +4415,7 @@ Subtitle text...</pre></div></div></article>
       <article class="route" data-method="POST">
         <div class="route-head"><span class="method post">POST</span><code class="path">/api/live-streams/:liveStreamId/playback</code><span class="auth auth">Auth</span></div>
         <p class="desc">Returns live HLS playback or DVR playback from the current unfinished recording.</p>
-        <div class="grid"><div class="box"><h3>Access</h3><p>Bearer access JWT required, including public and unlisted livestreams. Private streams require the actual owner; management permissions do not override viewing visibility.</p></div><div class="box"><h3>Body</h3><p>None. No query parameters.</p></div><div class="box"><h3>Behavior</h3><p>Requires application status live or disconnected and Mux status active. DVR uses the current preparing/ready recording’s playback ID and policy; never a previous recording. Non-DVR uses the live playback ID. Finished recordings use the video playback route with optional authentication.</p></div><div class="box"><h3>Response</h3><pre>{
+        <div class="grid"><div class="box"><h3>Access</h3><p>Bearer access JWT required, including public and unlisted livestreams. Private streams require the actual owner; management permissions do not override viewing visibility.</p></div><div class="box"><h3>Body</h3><p>None. No query parameters.</p></div><div class="box"><h3>Behavior</h3><p>Requires application status live or disconnected and Mux status active. DVR playback requires access to the current recording’s audience (404 otherwise) and uses its playback ID and policy; never a previous recording. Non-DVR uses the live playback ID. Finished recordings use the video playback route with a Bearer access JWT.</p></div><div class="box"><h3>Response</h3><pre>{
   "success": true,
   "livestream_id": "11111111-1111-4111-8111-111111111111",
   "video_id": "33333333-3333-4333-8333-333333333333",
@@ -5238,7 +5359,7 @@ Subtitle text...</pre></div></div></article>
     "sortBy": "position",
     "sortOrder": "asc"
   }
-}</pre><p>video_card includes current card media/progress or null when the linked video is unavailable; unavailable entries still count toward totals.</p></div></div>
+}</pre><p>video_card includes current card media/progress or null when the linked video is unavailable or its card is hidden from the viewer; unavailable entries still count toward totals.</p></div></div>
       </article>
 
       <article class="route" data-method="GET">
@@ -5768,7 +5889,7 @@ Subtitle text...</pre></div></div></article>
 
     <section class="section" id="collections" data-section>
       <h2>Collections <span class="base">/api/collections</span></h2>
-      <p class="section-intro">Collections group ordered playlists. Reads accept optional authentication and expose public collections plus the caller’s own private collections. Management permissions do not bypass read visibility. IDs are UUIDs. Unknown fields return 400; inaccessible resources return 404. Read responses use Cache-Control: private, no-store.</p>
+      <p class="section-intro">Collections group ordered playlists. Nested playlist video counts and fallback thumbnails respect the viewer’s video card visibility. Reads accept optional authentication and expose public collections plus the caller’s own private collections. Management permissions do not bypass read visibility. IDs are UUIDs. Unknown fields return 400; inaccessible resources return 404. Read responses use Cache-Control: private, no-store.</p>
 
       <article class="route" data-method="POST">
         <div class="route-head"><span class="method post">POST</span><code class="path">/api/collections</code><span class="auth permission">Permission</span></div>
@@ -6356,8 +6477,9 @@ Subtitle text...</pre></div></div></article>
               <thead><tr><th>Level</th><th>Token behavior</th><th>Typical usage</th></tr></thead>
               <tbody>
                 <tr><td><span class="doc-pill">Public</span></td><td>No Bearer token is required.</td><td>Registration, login, password reset, OAuth, health, public certificate verification/PDF, and the signed Mux webhook.</td></tr>
-                <tr><td><span class="doc-pill">Optional</span></td><td>A valid token populates <code>req.user</code>; a missing header is anonymous, while an invalid supplied token returns 401.</td><td>Video discovery, details, playback, similar videos, video comments, playlists, collections, people, post reads, and channels accept optional authentication. Livestream details/playback require authentication; public livestream cards remain optional.</td></tr>
-                <tr><td><span class="doc-pill">Auth</span></td><td><code>requireAuth</code> verifies <code>Authorization: Bearer &lt;token&gt;</code>. Missing or invalid tokens return 401.</td><td>User profile, livestream details/playback, personal certificate lists, post management lists, 2FA settings, effective permissions, and account deletion. Other protected routes also require their listed permissions.</td></tr>
+                <tr><td><span class="doc-pill">Optional</span></td><td>A valid token populates <code>req.user</code>; a missing header is anonymous, while an invalid supplied token returns 401.</td><td>Video discovery, playlists, collections, people, post reads, and channels accept optional authentication. Livestream details/playback require authentication; public livestream cards remain optional.</td></tr>
+                <tr><td><span class="doc-pill">Service token</span></td><td>Send the configured AI tools bearer token.</td><td>All routes under <code>/api/ai</code>, including MCP.</td></tr>
+                <tr><td><span class="doc-pill">Auth</span></td><td><code>requireAuth</code> verifies <code>Authorization: Bearer &lt;token&gt;</code>. Missing or invalid tokens return 401.</td><td>Video details, playback, similar videos, video comment lists, user profile, livestream details/playback, personal certificate lists, post management lists, 2FA settings, effective permissions, and account deletion. Other protected routes also require their listed permissions.</td></tr>
                 <tr><td><span class="doc-pill">Permission</span></td><td><code>requirePermission</code> and resource access middleware evaluate database-backed grants. Deny overrides allow; the Owner bypasses permission checks. Missing grants return 403.</td><td>Uploads, moderation, libraries, reactions, quizzes, analytics, people, roles, user administration, and PDF reporting.</td></tr>
               </tbody>
             </table>
@@ -6398,7 +6520,7 @@ Subtitle text...</pre></div></div></article>
             <div class="flow-step"><span class="flow-number">2</span><div><h3>Direct client transfer</h3><p>The browser uploads the media to the returned Mux URL. Mux receives the database video ID through passthrough metadata and can generate the requested subtitle track.</p></div></div>
             <div class="flow-step"><span class="flow-number">3</span><div><h3>Signed webhook</h3><p>Mux posts asset events to <code>/api/videos/webhook/mux</code>. The backend keeps the body raw until its HMAC signature is verified.</p></div></div>
             <div class="flow-step"><span class="flow-number">4</span><div><h3>Asset synchronization</h3><p>A ready event stores duration, asset ID, playback ID, status, and a default thumbnail URL. Error and deletion events update or remove the matching record.</p></div></div>
-            <div class="flow-step"><span class="flow-number">5</span><div><h3>Playback delivery</h3><p>Discovery and detail responses include generated thumbnail and preview URLs. Call POST /api/videos/:id/playback for stream credentials. Video details/playback accept optional authentication. Public videos must be ready and published; uploaders can preview their own ready drafts and scheduled videos. Signed playback policy is independent of visibility.</p></div></div>
+            <div class="flow-step"><span class="flow-number">5</span><div><h3>Playback delivery</h3><p>Discovery and detail responses include generated thumbnail and preview URLs. Call POST /api/videos/:id/playback for stream credentials. Video details and playback require a Bearer access JWT. For role-restricted videos, the caller must be the uploader or hold a currently assigned allowed role. Public videos must be ready and published; uploaders can preview their own ready drafts and scheduled videos. Signed playback policy is independent of visibility.</p></div></div>
             <div class="flow-step"><span class="flow-number">6</span><div><h3>Post-upload moderation</h3><p>Users with the corresponding update/delete permissions can edit metadata, change playback policy, upload thumbnails, manage subtitles, generate chapters, and delete videos.</p></div></div>
           </div>
         </div>
@@ -6422,7 +6544,7 @@ Subtitle text...</pre></div></div></article>
           <div class="doc-grid">
             <div class="doc-card"><h3>Scheduled publishing</h3><p>PATCH video-details with an explicit published_at instant. Public ready videos appear when that time is reached; null means unpublished. Uploaders can preview their own ready drafts and scheduled videos. Rescheduling does not revoke already-issued signed URLs.</p></div>
             <div class="doc-card"><h3>Live and DVR playback</h3><p>Create a livestream, fetch streaming-details for the encoder, and request viewer playback separately. Non-DVR uses the live playback ID; DVR uses the current unfinished recording. Viewer details and playback require a Bearer token, even for public and unlisted streams. Private streams require their owner.</p></div>
-            <div class="doc-card"><h3>Recordings</h3><p>The existing Mux webhook creates one video per live asset. Completed recordings are published once ready unless a publication date already exists. Future dates are preserved. Finished recordings use the video playback endpoint with optional authentication.</p></div>
+            <div class="doc-card"><h3>Recordings</h3><p>The existing Mux webhook creates one video per live asset. Completed recordings are published once ready unless a publication date already exists. Future dates are preserved. Finished recordings use the video playback endpoint with a Bearer access JWT.</p></div>
             <div class="doc-card"><h3>Personal notes</h3><p>Notes belong only to their author, with up to 100 notes per video. Each stores a title, text, timestamp, and optional color. Their author may edit or delete them after the video becomes inaccessible.</p></div>
           </div>
         </div>

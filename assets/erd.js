@@ -1,4 +1,6 @@
 (() => {
+  const browser = document.querySelector(".schema-browser");
+  const fullscreen = document.querySelector("#fullscreen-toggle");
   const viewport = document.querySelector(".map-viewport");
   const inspection = document.querySelector("#inspection");
   const picker = document.querySelector("#table-picker");
@@ -6,6 +8,52 @@
   const results = document.querySelector("#table-results");
   const status = document.querySelector("#schema-count");
   const header = 42, row = 25, gap = 92, margin = 28;
+
+  function updateFullscreen(expanded) {
+    browser.classList.toggle("is-expanded", expanded);
+    fullscreen.title = expanded ? "Exit fullscreen" : "Enter fullscreen";
+    fullscreen.setAttribute("aria-label", fullscreen.title);
+    fullscreen.focus({preventScroll: true});
+  }
+
+  function openViewportDialog() {
+    const pageY = window.scrollY;
+    const dialog = document.createElement("dialog");
+    dialog.className = "diagram-dialog";
+    dialog.setAttribute("aria-label", "Database diagram");
+    browser.before(dialog);
+    dialog.append(browser);
+    dialog.addEventListener("close", () => {
+      dialog.replaceWith(browser);
+      updateFullscreen(false);
+      window.scrollTo({top: pageY, behavior: "instant"});
+    }, {once: true});
+    dialog.showModal();
+    updateFullscreen(true);
+  }
+
+  browser.addEventListener("fullscreenchange", () => {
+    updateFullscreen(document.fullscreenElement === browser);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !event.defaultPrevented && document.fullscreenElement === browser) {
+      document.exitFullscreen();
+    }
+  });
+  fullscreen.addEventListener("click", async () => {
+    const dialog = browser.closest(".diagram-dialog");
+    if (dialog) return dialog.close();
+    if (document.fullscreenElement === browser) return document.exitFullscreen();
+    if (document.fullscreenEnabled && browser.requestFullscreen) {
+      try {
+        await browser.requestFullscreen();
+        return;
+      } catch {
+        // Embedding policies may reject an otherwise supported fullscreen request.
+      }
+    }
+    openViewportDialog();
+  });
   // Each column stacks independently. @ entries are shortcuts to keys owned by another area.
   const areas = [
     {name: "Accounts & access", color: "#80baff", columns: [
@@ -286,7 +334,9 @@
       });
     }
     let zoom = 1;
+    let fitToScreen = false;
     function setZoom(value, x = viewport.clientWidth / 2, y = viewport.clientHeight / 2) {
+      fitToScreen = false;
       const fit = Math.min(viewport.clientWidth / width, viewport.clientHeight / height);
       const next = Math.min(2, Math.max(Math.min(.1, fit), value));
       const cx = (viewport.scrollLeft + x - Math.max(0, (viewport.clientWidth - width * zoom) / 2)) / zoom;
@@ -332,7 +382,14 @@
     document.querySelector("#zoom-out").onclick = () => setZoom(zoom / 1.25);
     document.querySelector("#zoom-in").onclick = () => setZoom(zoom * 1.25);
     document.querySelector("#zoom-reset").onclick = () => setZoom(1);
-    document.querySelector("#zoom-fit").onclick = () => setZoom(Math.min(viewport.clientWidth / width, viewport.clientHeight / height));
+    function fitDiagram() {
+      setZoom(Math.min(viewport.clientWidth / width, viewport.clientHeight / height));
+      fitToScreen = true;
+    }
+    document.querySelector("#zoom-fit").onclick = fitDiagram;
+    new ResizeObserver(() => {
+      if (fitToScreen && viewport.clientWidth && viewport.clientHeight) fitDiagram();
+    }).observe(viewport);
     function showArea(area) {
       const scale = viewport.clientWidth / (area.width + 2 * margin);
       const first = area.nodes.values().next().value;
@@ -452,6 +509,12 @@
       };
       if (!column) inspectorColumns(target.table, inspection.clientWidth >= 660 || !connected.length);
       inspectorRelationships(connected, name);
+      // Opening the inspector can shrink the map around the clicked row.
+      if (!move && browser.classList.contains("is-expanded")) {
+        const bounds = viewport.getBoundingClientRect();
+        const selected = target.link.getBoundingClientRect();
+        move = selected.right > bounds.right || selected.bottom > bounds.bottom;
+      }
       if (move) reveal(target);
     }
 
@@ -492,7 +555,7 @@
       if (e.target === filter && e.key === "Enter") (results.querySelector("a") || results.querySelector("button"))?.click();
     };
     document.addEventListener("pointerdown", e => { if (!picker.contains(e.target)) picker.open = false; });
-    document.querySelector(".schema-browser").addEventListener("click", e => {
+    browser.addEventListener("click", e => {
       const href = e.target.closest("a")?.getAttribute("href");
       if (e.defaultPrevented || !targets.has(href) || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();

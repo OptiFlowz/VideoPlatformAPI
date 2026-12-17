@@ -29,6 +29,38 @@
 .map-tools button { padding: 5px 8px; min-height: 32px; }
 #zoom-reset { font: 12px var(--font-mono); min-width: 46px; }
 #zoom-fit { border-color: var(--border); margin-left: 4px; }
+#fullscreen-toggle { display: grid; place-items: center; margin-left: 6px; width: 36px; height: 36px; padding: 0; }
+#fullscreen-toggle .ui-icon { width: 19px; height: 19px; }
+.shrink-icon, .is-expanded .expand-icon { display: none; }
+.is-expanded .shrink-icon { display: block; }
+
+/* The dialog fills the browser viewport on devices without element fullscreen. */
+html:has(.diagram-dialog[open]) { overflow: hidden; }
+.diagram-dialog {
+  width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--text);
+}
+.schema-browser.is-expanded {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%; height: 100%; border: 0; border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.is-expanded .map-viewport { height: auto; min-height: 0; }
+.is-expanded #inspection { max-height: 34dvh; overflow: auto; overscroll-behavior: contain; }
+.is-expanded .inspection-list { max-height: none; }
+@media (min-width: 960px), (min-width: 640px) and (max-height: 540px) {
+  .schema-browser.is-expanded { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr) auto; }
+  .is-expanded :is(.diagram-bar, #schema-count) { grid-column: 1 / -1; }
+  .is-expanded #inspection { width: clamp(280px, 28vw, 440px); max-height: none; min-height: 0; border-top: 0; border-left: 1px solid var(--border); align-content: start; padding: 18px; }
+}
+@media (max-width: 500px) {
+  .diagram-bar { padding: 6px 8px; gap: 4px; }
+  #table-picker summary { font-size: 0; gap: 0; padding: 10px; }
+  #table-picker summary svg { width: 17px; height: 17px; }
+  .map-tools button { min-height: 38px; min-width: 36px; }
+}
 .map-viewport { height: clamp(330px, 61vh, 740px); overflow: auto; overscroll-behavior: contain; cursor: grab; background-color: #0a0d11; background-image: radial-gradient(#26303b 0.8px, transparent 0.9px); background-size: 16px 16px; }
 .map-viewport.dragging, .map-viewport.dragging * { cursor: grabbing; }
 .map-viewport { display: flex; }

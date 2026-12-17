@@ -23,13 +23,30 @@
 #table-results a, #table-results p { padding: 7px 8px; font: 12px/1.6 var(--font-mono); color: var(--muted-strong); overflow-wrap: anywhere; }
 #table-results a { text-decoration: none; border-radius: 4px; }
 #table-results a:hover, #table-results a:focus-visible { background: var(--accent-soft); color: var(--accent-text); }
+#table-results button { text-align: left; padding: 8px; }
+#table-results button::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 2px; background: var(--area-color); }
 .map-tools { gap: 2px; }
 .map-tools button { padding: 5px 8px; min-height: 32px; }
 #zoom-reset { font: 12px var(--font-mono); min-width: 46px; }
 #zoom-fit { border-color: var(--border); margin-left: 4px; }
 .map-viewport { height: clamp(330px, 61vh, 740px); overflow: auto; overscroll-behavior: contain; cursor: grab; background-color: #0a0d11; background-image: radial-gradient(#26303b 0.8px, transparent 0.9px); background-size: 16px 16px; }
 .map-viewport.dragging, .map-viewport.dragging * { cursor: grabbing; }
-.map-viewport svg { display: block; max-width: none; user-select: none; }
+.map-viewport { display: flex; }
+.map-viewport svg { display: block; max-width: none; user-select: none; flex: none; margin: auto; }
+.area-frame { fill: #10171f66; stroke: #263340; }
+.area-label { font-size: 21px; font-weight: 550; fill: #dce5ee; }
+.area-overview, .overview .area-label { display: none; }
+.overview .area-overview { display: block; }
+.overview .entity-node { pointer-events: none; }
+.overview .node-surface { fill: #26384d; stroke: #526984; stroke-width: 4; }
+.overview .entity-node a { visibility: hidden; }
+.area-overview g { cursor: pointer; }
+.area-overview rect { fill: #090e1466; }
+.area-overview g:is(:hover, :focus-visible) rect { fill: #090e1420; stroke: #6789b0; stroke-width: 5; }
+.area-overview text { font-size: 104px; font-weight: 600; stroke: #0a0d11; stroke-width: 12px; paint-order: stroke; }
+@media (max-width: 600px) {
+  .area-overview text { font-size: 128px; }
+}
 .entity-node text { fill: #e4ebf2; font: 12px var(--font-mono); pointer-events: none; }
 .entity-node .node-title { font: 600 15px var(--font-mono); }
 .entity-node .type { fill: #9caabe; font-size: 11px; }
@@ -44,9 +61,16 @@
 .entity-node.selected .node-surface { stroke: #66aaff; stroke-width: 2; }
 .entity-node.selected .node-heading { fill: #20344a; }
 .entity-node .separator { stroke: #252d36; pointer-events: none; }
-.fk-wire { fill: none; stroke: #425971; stroke-width: 1.5; stroke-linejoin: round; }
+.shortcut .node-surface { stroke: var(--area-color); stroke-dasharray: 5 4; }
+.shortcut .node-title { fill: var(--area-color); }
+.entity-node .linked .field-hit { fill: #162c40; }
+.entity-node.related:not(.selected) .node-surface { stroke: #699bcb; }
+.entity-node a:hover .node-heading { fill: #233142; }
+.fk-wire { fill: none; stroke: #66819c; stroke-width: 1.7; stroke-linejoin: round; }
 .has-selection .fk-wire:not(.active) { opacity: .26; }
 .fk-wire.active { stroke: #76baff; stroke-width: 2.5; }
+.tracing .fk-wire:not(.traced) { opacity: .16; }
+.tracing .fk-wire.traced { stroke: #95caff; stroke-width: 2.5; opacity: 1; }
 #inspection {
   container-type: inline-size;
   padding: 18px clamp(14px, 2vw, 26px) 22px;
